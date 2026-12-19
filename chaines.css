@@ -1,0 +1,67 @@
+/* The Android Cover is 145 by 211 dp. Its cut-out, badge and logo scale together. */
+.channels {position:relative;isolation:isolate;--gap:clamp(11px,1vw,18px)}
+.channels::before,.channels::after {content:'';position:absolute;z-index:-1;pointer-events:none;inset:0 calc(-1 * var(--side));mask-image:linear-gradient(transparent,#000 18%,#000 75%,transparent)}
+.channels::before {background:radial-gradient(ellipse at 23% 32%,#cf72162c,transparent 57%),radial-gradient(ellipse at 95% 68%,#9a491124,transparent 58%)}
+.channels::after {background:url('assets/chaines/tissage.svg') center / 46px 46px;opacity:.68}
+.channels .section-head{margin-bottom:clamp(17px,1.6vw,28px)}
+.ch-all{padding:9px 19px;border:1px solid #ffebc738;background:linear-gradient(147deg,#fff2df13,#fff9f008);border-radius:30px;font-weight:530;font-size:.93rem;transition:background .2s,border-color .2s}
+.ch-all:hover{background:#fff4d61c;border-color:#f5c84cb5}
+#stations{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(26px,2.35vw,40px) var(--gap)}
+.ch-group{min-width:0;--cols:3}
+.ch-sn{grid-column:1/-1;--cols:8}
+.ch-sport,.ch-info{grid-column:span 3}
+.ch-culture{grid-column:span 2;--cols:2}
+.ch-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.ch-heading h3,.results .ch-heading h3{font-size:clamp(1.19rem,1.5vw,1.45rem);font-weight:650;letter-spacing:-.025em;line-height:1.25;margin:0}
+.ch-arrows:not([hidden]){display:flex;gap:8px}
+.ch-arrows .circle{width:34px;height:34px}
+.ch-strip{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap,13px)}
+.station,.ch-cover,.ch-panel,.ch-art,.ch-mark,.ch-badge,.ch-outline {display:block}
+.station,.ch-cover{position:relative;width:100%;aspect-ratio:145/211}
+.station{transition:transform .22s cubic-bezier(.2,.8,.2,1);min-width:0;scroll-snap-align:start;touch-action:manipulation;outline:none}
+.ch-panel,.ch-outline,.ch-art,.ch-panel::after{position:absolute;inset:0;width:100%;height:100%}
+.ch-panel{clip-path:url(#ch-cut);background:#251e19;overflow:hidden}
+.ch-art{object-fit:cover;object-position:50% 30%;transition:transform .38s ease}
+.ch-panel::after{content:'';background:linear-gradient(transparent 50%,rgba(5,5,5,.90))}
+.ch-outline{fill:none;overflow:visible;stroke:url(#ch-edge);stroke-width:1;pointer-events:none}
+.ch-badge{position:absolute;left:1.5%;top:1.03%;width:15%;aspect-ratio:1;border-radius:50%;background:#f5c84c;color:#070707;display:grid;place-items:center}
+.ch-badge svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}
+.ch-mark{position:absolute;z-index:1;bottom:6.5%;height:17%;width:62%;left:19%;display:flex;align-items:flex-end;justify-content:center}
+.ch-mark>img{width:auto;height:auto;max-width:100%;max-height:100%}
+.ch-mark .square-mark{border-radius:20%}
+.poster-mark{position:relative;display:block;overflow:hidden;aspect-ratio:1.57;height:100%;border-radius:10%}
+.poster-mark img{position:absolute;max-width:none}
+@media(hover:hover){.station:hover{transform:translateY(-4px) scale(1.035);z-index:1}.station:hover .ch-outline{stroke:#f5c84ccc;stroke-width:1.5}.station:hover .ch-art{transform:scale(1.035)}}
+.station:focus-visible{outline:0;z-index:2;transform:scale(1.05)}
+.station:focus-visible .ch-outline{stroke:#f5c84c;stroke-width:3}
+.station:active{transform:scale(.96)}
+.detail .ch-cover{width:83%;margin:9% 0 9% auto}
+#modal[data-view=channels]{background:linear-gradient(155deg,#26190f,#110e0b 380px);max-width:min(93vw,970px)}
+#modal[data-view=channels] .results{display:block}
+#modal .switcher{margin:0 0 24px;flex-wrap:wrap}
+#modal .ch-group + .ch-group{margin-top:27px}
+#modal .ch-strip{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){
+  #stations{grid-template-columns:minmax(0,1fr)}
+  #stations .ch-group{grid-column:1/-1}
+  #stations .ch-strip{margin:-10px calc(-1 * var(--side));padding:10px var(--side);display:flex;overflow-x:auto;scroll-padding-inline:var(--side);scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  #stations .ch-strip::-webkit-scrollbar{display:none}
+  #stations .station{flex:0 0 clamp(145px,18vw,176px)}
+  #modal .ch-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:721px) and (max-width:1100px){
+  #stations{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #stations .ch-group:not(.ch-sn){grid-column:span 3}
+  #stations .ch-group:not(.ch-sn) .ch-strip{padding:9px;margin:-9px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .ch-heading{min-height:28px;margin-bottom:11px}
+  .channels{padding-block:42px 55px}
+  .ch-all{font-size:.88rem;padding:8px 16px}
+  #modal .ch-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+  .detail .ch-cover{margin:24px auto 0;width:min(43%,185px)}
+  #modal[data-view=channels] .catalog{padding:25px 18px}
+  #modal .switcher button{padding:8px 12px;font-size:.85rem}
+}
+@media(max-width:490px){#modal .ch-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){#modal .switcher button{padding:8px 9px;font-size:.78rem}}

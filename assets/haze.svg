@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+<filter id="fog" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feTurbulence baseFrequency=".004 .005" numOctaves="6" seed="18" type="fractalNoise"/>
+<feColorMatrix values="0 0 0 0 .48  0 0 0 0 .62  0 0 0 0 .64  2.7 0 0 0 -1.15"/>
+<feGaussianBlur stdDeviation="2"/>
+</filter><rect width="1100" height="760" filter="url(#fog)"/>
+</svg>

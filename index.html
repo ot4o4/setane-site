@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>Setane — Votre écran, vos chaînes</title>
+  <meta name="description" content="Découvrez Setane pour Android. Chaînes TV, football en direct, films et séries sénégalaises sur votre téléphone.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preload" href="assets/BodoniModa-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="phone.css">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="warm.css">
+  <link rel="stylesheet" href="chaines.css">
+  <script defer src="chaines.js"></script>
+  <script defer src="phone.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="warm.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <!-- Proportions et découpe du composant Cover de Setane, normalisées sur 200 unités. -->
+    <path id="ch-shape" vector-effect="non-scaling-stroke" d="M39.932 0H182A18 18 0 0 1 200 18V273.0345A18 18 0 0 1 182 291.0345H18A18 18 0 0 1 0 273.0345V39.932A6 6 0 0 1 8.88 34.668A19 19 0 0 0 34.668 8.88A6 6 0 0 1 39.932 0Z"/>
+    <clipPath id="ch-cut" clipPathUnits="objectBoundingBox"><use href="#ch-shape" transform="scale(.005 .00343602)"/></clipPath>
+    <linearGradient id="ch-edge" x2="1" y2="1"><stop stop-color="white" stop-opacity=".55"/><stop offset=".5" stop-color="white" stop-opacity=".08"/><stop offset="1" stop-color="#f5c84c" stop-opacity=".25"/></linearGradient>
+    <g id="ch-tv"><rect x="2" y="3.5" width="20" height="13.5" rx="3"/><path d="M8 20.5h8"/><rect x="5" y="6.5" width="14" height="7.5" fill="currentColor" stroke="none" rx="1.5"/></g>
+    <g id="ch-ball"><circle cx="12" cy="12" r="9"/><path d="m12 8.6 3.23 2.35L14 14.75h-4l-1.23-3.8Z" fill="currentColor"/><path d="M12 3v5.6m3.23 2.35 5.33-1.74M14 14.75l3.28 4.53M10 14.75l-3.28 4.53m2.05-8.33L3.44 9.21" stroke-width="1.6"/></g>
+    <g id="ch-news"><path d="M3 4a17 17 0 0 1 17 17M3 10a11 11 0 0 1 11 11"/><circle cx="5.5" cy="18.5" r="2" fill="currentColor"/></g>
+    <g id="ch-film"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 3v18M17 3v18M3 8h4m10 0h4M3 16h4m10 0h4M3 12h18"/></g>
+    <g id="ch-music"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2.5"/><rect x="16" y="12" width="5" height="9" rx="2.5"/></g>
+    <g id="ch-clap"><rect x="3" y="9.5" width="18" height="11" rx="2"/><path d="M3 9.5 20 5M8 8.2 6.6 4.2M13 6.9 11.6 2.9"/></g>
+    <g id="ch-grid"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" stroke="none"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" stroke="none"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" stroke="none"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor" stroke="none"/></g>
+    <g id="ch-globe"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g>
+    <g id="ch-star"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.4l6-.9Z" fill="currentColor"/></g>
+    <g id="ch-smile"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9.5" r="1.2" fill="currentColor" stroke="none"/></g>
+  </defs>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C8 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-6 10-10 13Z"/></symbol>
+  <symbol id="house" viewBox="0 0 24 24"><path d="M3 10 12 2.6 21 10 19.6 20.5H4.4Z"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.7"/><path d="m16.5 16.5 5 5"/></symbol>
+  <symbol id="tv" viewBox="0 0 24 24"><rect x="2" y="4.2" width="20" height="14" rx="3"/><path d="M8.3 21h7.4"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M6.8 3h10.4a2 2 0 0 1 2 2v15.6a.7.7 0 0 1-1.1.6L12 17.4l-6.1 3.8a.7.7 0 0 1-1.1-.6V5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2.5 6h19M2.5 12h19M2.5 18h19"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m14.8 5.5-6.6 6.5 6.6 6.5"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9.2 5.5 6.6 6.5-6.6 6.5"/></symbol>
+  <symbol id="live" viewBox="0 0 24 24"><path d="M8 8a5.7 5.7 0 0 0 0 8m8 0a5.7 5.7 0 0 0 0-8M4.8 4.8a10.2 10.2 0 0 0 0 14.4m14.4 0a10.2 10.2 0 0 0 0-14.4"/><circle cx="12" cy="12" r="2.25" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2.7v12.2m-5.2-5 5.2 5.3 5.2-5.3M3.5 14.5v4.1a2.2 2.2 0 0 0 2.2 2.2h12.6a2.2 2.2 0 0 0 2.2-2.2v-4.1"/></symbol>
+  <symbol id="android" viewBox="0 0 24 24"><path d="m5 3.9 2.7 4.25M19 3.9l-2.7 4.25"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M.6 18.7a11.42 11.42 0 0 1 22.8 0ZM7 12.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm10 0a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m11 2.3-8 4.5a1.2 1.2 0 0 0-.6 1v8.4a1.2 1.2 0 0 0 .6 1l8 4.5a2 2 0 0 0 2 0l8-4.5a1.2 1.2 0 0 0 .6-1V7.8a1.2 1.2 0 0 0-.6-1l-8-4.5a2 2 0 0 0-2 0ZM3 7.3l9 5 9-5M12 12.3v9.4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.1c0-1.6 1.7-2.5 3.1-1.7L21 10.3a2 2 0 0 1 0 3.4L8.1 21.6C6.7 22.4 5 21.5 5 20Z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="rotate" viewBox="0 0 24 24"><path d="M3.7 8h5V3m-5 5a9.1 9.1 0 1 1-.6 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></symbol>
+</svg>
+<header id="header">
+  <div class="wrap topbar">
+    <a class="brand" href="#accueil" aria-label="Setane, accueil"><img src="assets/logo.svg" alt="Setane" width="210" height="51"></a>
+    <nav id="navigation" aria-label="Navigation principale">
+      <a href="#accueil" aria-current="page">Accueil</a><a href="#programmes">Catégories</a><a href="#chaines">Chaînes TV</a><a href="#application">L’application</a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="plain" aria-label="Rechercher" data-show="search"><svg class="ic"><use href="#search"/></svg></button>
+      <button type="button" class="saved-link" aria-label="Ma liste" data-show="saved"><svg class="ic"><use href="#list"/></svg><span>Ma liste</span><b hidden id="count"></b></button>
+      <button type="button" id="menuBtn" class="plain" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation"><svg class="ic"><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="accueil" class="hero" aria-labelledby="intro">
+    <div class="warm-film" aria-hidden="true">
+      <video id="ambiance" muted loop playsinline preload="metadata" poster="assets/ambiance.jpg" src="assets/ambiance.mp4"></video>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <div class="kicker"><svg class="ic"><use href="#live"/></svg>TV en direct &amp; streaming</div>
+        <h1 id="intro">Votre écran,<br><em>vos chaînes.</em></h1>
+        <p>Retrouvez vos chaînes TV, matchs en direct, films et séries sénégalaises dans une seule application.</p>
+        <div class="actions">
+          <a class="btn golden" href="SETANE-3.8.63.apk" download="SETANE-3.8.63.apk" data-apk><svg class="ic"><use href="#download"/></svg>Télécharger l’app</a>
+          <button class="btn glass" id="playDemo"><svg class="ic"><use href="#play"/></svg>Voir la démo</button>
+        </div>
+        <div class="version"><svg class="ic"><use href="#android"/></svg>Android 7.0+ <span>•</span> APK 3.8.63 <span>•</span> 11,61 Mo</div>
+      </div>
+      <div id="demoHome">
+        <div class="promo-wrap is-portrait">
+          <div class="promo-bob"><div class="promo-tilt">
+            <div class="promo-frame">
+              <div class="promo-port">
+                <video id="telephone" class="promo-screen vertical current" aria-label="Présentation de Setane" muted playsinline preload="metadata" controlslist="nodownload noremoteplayback" disablepictureinpicture draggable="false" poster="assets/phone-uhd.jpg" src="assets/phone-uhd.mp4"></video>
+                <video class="promo-screen" aria-hidden="true" aria-label="Le film d’animation Setane" muted playsinline preload="metadata" controlslist="nodownload noremoteplayback" disablepictureinpicture draggable="false" poster="assets/promo.jpg" src="assets/promo.mp4"></video>
+              </div>
+              <img class="promo-phone" src="assets/telephone-or.webp" width="1600" height="790" alt="" decoding="async" draggable="false">
+            </div>
+          </div></div>
+          <span class="tv-par tv-par-1" data-speed="-.18"><span class="tv-pop" style="--pd:.85s"><span class="tv-orb" data-orb="0" style="--s:98px;--dur:6.8s;--dl:0s;--r0:-6deg;--r1:5deg;--x1:7px;--y1:-18px" aria-hidden="true"><img class="tv-face a is-on" src="assets/chaines/fl-2stv.webp" alt="" draggable="false"><img class="tv-face b" alt="" draggable="false"></span></span></span>
+          <span class="tv-par tv-par-2" data-speed="-.1"><span class="tv-pop" style="--pd:1.05s"><span class="tv-orb" data-orb="1" style="--s:64px;--dur:7.6s;--dl:-1.8s;--r0:5deg;--r1:-5deg;--x1:-6px;--y1:-15px" aria-hidden="true"><img class="tv-face a is-on" src="assets/chaines/lg-bein.webp" alt="" draggable="false"><img class="tv-face b" alt="" draggable="false"></span></span></span>
+          <span class="tv-par tv-par-3" data-speed=".12"><span class="tv-pop" style="--pd:1.25s"><span class="tv-orb" data-orb="2" style="--s:80px;--dur:8.2s;--dl:-3.2s;--r0:-4deg;--r1:6deg;--x1:6px;--y1:-14px" aria-hidden="true"><img class="tv-face a is-on" src="assets/chaines/lg-aljazeera.webp" alt="" draggable="false"><img class="tv-face b" alt="" draggable="false"></span></span></span>
+          <span class="tv-par tv-par-4" data-speed=".17"><span class="tv-pop" style="--pd:1.4s"><span class="tv-orb" data-orb="3" style="--s:50px;--dur:6.4s;--dl:-4.1s;--r0:6deg;--r1:-5deg;--x1:-5px;--y1:-12px" aria-hidden="true"><img class="tv-face a is-on" src="assets/chaines/lg-fifa.webp" alt="" draggable="false"><img class="tv-face b" alt="" draggable="false"></span></span></span>
+        </div>
+        <div class="promo-actions">
+          <button class="circle" id="sound" type="button" aria-label="Activer le son" aria-pressed="false"></button>
+          <button class="circle" id="motion" type="button" aria-label="Mettre les vidéos en pause"></button>
+          <button class="circle" id="nextFilm" type="button" aria-label="Vidéo suivante" title="Vidéo suivante"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 10 7-10 7Z" fill="currentColor" stroke-width="1.6"/><path d="M19 5v14" stroke-width="2.4"/></svg></button>
+        </div>
+        <div id="demo" aria-label="Démonstration interactive de Setane">
+          <div id="mainModel"></div>
+          <button class="circle demo-prev" aria-label="Affiche précédente"><svg class="ic"><use href="#left"/></svg></button>
+          <button class="circle demo-next" aria-label="Affiche suivante"><svg class="ic"><use href="#right"/></svg></button>
+          <button class="circle demo-pause" aria-label="Mettre la démo en pause"><svg class="ic"><use href="#pause"/></svg></button>
+          <button class="circle demo-size" aria-label="Agrandir la démo"><svg class="ic"><use href="#expand"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="programmes" class="programmes wrap" aria-labelledby="affiche">
+    <div class="section-head">
+      <h2 id="affiche">À <em>l’affiche</em></h2>
+      <div class="section-tools">
+        <button class="show-all" data-show="all">Tout voir</button>
+        <button class="circle" id="before" aria-label="Programmes précédents"><svg class="ic"><use href="#left"/></svg></button>
+        <button class="circle" id="after" aria-label="Programmes suivants"><svg class="ic"><use href="#right"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="featured" aria-label="Catégories disponibles dans l’application Setane"></div>
+  </section>
+  <section class="wrap channels" id="chaines" aria-labelledby="channel-title">
+    <div class="section-head">
+      <h2 id="channel-title">Chaînes TV</h2>
+      <button class="ch-all" type="button" data-show="channels" aria-label="Voir toutes les chaînes TV">Tout voir</button>
+    </div>
+    <div id="stations"></div>
+  </section>
+  <section id="application" class="application" aria-labelledby="app-title">
+    <div class="app-photo">
+      <picture><source media="(max-width: 720px)" srcset="assets/setane-mobile.webp"><img src="assets/setane.webp" alt="Un spectateur dakarois regarde Setane sur son téléphone, dans une ambiance nocturne dorée." width="1536" height="1024" loading="lazy"></picture>
+    </div>
+    <div class="wrap app-layout">
+      <div class="app-info">
+        <div class="kicker"><svg class="ic"><use href="#live"/></svg>L’application Setane</div>
+        <h2 id="app-title">Tout en <em>direct.</em></h2>
+        <p>Un match des Lions, une série à Dakar ou un concert à suivre sur le chemin du retour. Emportez vos chaînes sur votre téléphone Android.</p>
+        <div class="app-actions">
+          <a class="btn golden" href="SETANE-3.8.63.apk" download="SETANE-3.8.63.apk" data-apk><svg class="ic"><use href="#android"/></svg>Télécharger sur Android</a>
+          <button type="button" class="text-btn" data-show="poster"><svg class="ic"><use href="#expand"/></svg>Voir l’affiche</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap screens" aria-labelledby="screens-title">
+    <div class="section-head"><h2 id="screens-title">Setane sur <em>vos écrans</em></h2></div>
+    <div class="photo-pair">
+      <button class="life-photo" data-life="salon" aria-label="Agrandir la photo de Setane sur TV">
+        <img src="assets/salon.webp" loading="lazy" width="1500" height="844" alt="Setane sur le téléviseur d’un salon aux lumières dorées">
+        <span>Sur la télé <svg class="ic"><use href="#expand"/></svg></span>
+      </button>
+      <button class="life-photo" data-life="mobile" aria-label="Agrandir la photo de Setane sur mobile">
+        <img src="assets/mobile.webp" loading="lazy" width="920" height="1636" alt="Setane sur un téléphone tenu à la main au bord de l’eau">
+        <span>Sur mobile <svg class="ic"><use href="#expand"/></svg></span>
+      </button>
+    </div>
+  </section>
+  <section class="wrap help" id="aide" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions <em>fréquentes</em></h2>
+    <div class="questions">
+      <details><summary>Comment installer Setane sur Android ?</summary><p>Sur votre téléphone Android, appuyez sur « Télécharger l’app ». Ouvrez ensuite le fichier SETANE-3.8.63.apk dans vos téléchargements et suivez les étapes d’installation affichées par Android.</p></details>
+      <details><summary>Comment regarder un programme ?</summary><p>Le site présente une sélection inspirée de l’affiche Setane. Pour regarder la télévision ou vérifier les programmes disponibles, ouvrez l’application Android. La sélection peut varier.</p></details>
+      <details><summary>Où retrouver ma liste ?</summary><p>Ouvrez une fiche et choisissez « Ajouter à ma liste ». Retrouvez vos favoris avec l’icône de marque-page en haut du site. Cette liste est enregistrée dans votre navigateur, sur cet appareil.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-inner"><a href="#accueil" aria-label="Setane, retour à l’accueil"><img src="assets/logo.svg" width="140" height="34" alt="Setane"></a>
+    <a href="#programmes">Catégories</a><a href="#chaines">Chaînes TV</a><a href="#aide">Aide</a><span>© 2026 Setane</span>
+  </div>
+</footer>
+<dialog id="theater" aria-label="Démonstration Setane en plein écran"><div class="haze" aria-hidden="true"></div></dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="modal-body">
+  <button class="circle dismiss" aria-label="Fermer"><svg class="ic"><use href="#close"/></svg></button><div id="modalContent"></div>
+</div></dialog>
+<div class="toast" role="status" aria-live="polite" id="toast"></div>
+</body>
+</html>
