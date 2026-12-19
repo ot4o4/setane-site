@@ -1,4 +1,4 @@
-// Interactive 3D phone demo faithful to the real Setane 3.8.63 Android app (SetaneHome.java).
+// Interactive 3D phone demo faithful to the real Setane 3.8.64 Android app (SetaneHome.java).
 (() => {
   const root = $('#demo'), host = $('#mainModel'), home = $('#demoHome'), theater = $('#theater');
   const phone = window.createSetanePhone(host);
@@ -357,7 +357,7 @@
 
   function showSettingsPanel() {
     const rows = [
-      ['ch-star', 'Mises à jour', 'Version 3.8.63 · à jour', ''],
+      ['ch-star', 'Mises à jour', 'Version 3.8.64 · à jour', ''],
       ['search', 'Assistant SETANE', 'Demande une chaîne ou un programme', 'data-panel="search"'],
       ['ch-film', 'Présentation de Setane', 'La vidéo de l’application', 'data-play-title="Présentation de Setane"'],
       ['heart', 'Ma biblio', 'Tes chaînes et programmes enregistrés', 'data-panel="fav"']
@@ -369,7 +369,7 @@
         + '<span class="set-copy"><b>' + name + '</b><small>' + detail + '</small></span>'
         + '</button>'
       ).join('')
-      + '<p class="set-about">SETANE 3.8.63 · Android 7.0+ · 11,61 Mo</p>'
+      + '<p class="set-about">SETANE 3.8.64 · Android 7.0+ · 11,61 Mo</p>'
       + '</div>';
     openPanel('Paramètres', html);
   }

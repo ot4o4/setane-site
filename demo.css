@@ -48,16 +48,21 @@
 .showcase button{font-family:inherit;user-select:none;outline-offset:-2px;-webkit-tap-highlight-color:transparent}
 .showcase button:focus-visible{outline:1px solid #f5c84c}
 
-/* Dynamic ambient backdrop following active carousel card (SetaneHome.ambience) */
-.app-amb{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#070707}
+/* Dynamic ambient backdrop following active carousel card (Backdrop 3.8.64: darker, heavier blur + silk wave motif) */
+.app-amb{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#040405}
+.app-amb::before{
+  content:"";position:absolute;inset:0;z-index:1;opacity:.45;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'%3E%3Cpath d='M0 24 Q40 8 80 24 T160 24' fill='none' stroke='%23f5c84c' stroke-opacity='.22' stroke-width='2.2'/%3E%3Cpath d='M0 64 Q40 80 80 64 T160 64' fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='1.8'/%3E%3Cpath d='M0 102 Q40 90 80 102 T160 102' fill='none' stroke='%23d9a23b' stroke-opacity='.16' stroke-width='2'/%3E%3C/svg%3E");
+  background-size:38em 28.5em;filter:blur(1.4em);
+}
 .app-amb::after{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse 95% 60% at 50% 24%,transparent 0%,rgba(7,7,7,.52) 60%,#070707 95%),
-             linear-gradient(180deg,rgba(7,7,7,.42),rgba(7,7,7,.28) 38%,rgba(7,7,7,.88) 76%,#070707);
+  content:"";position:absolute;inset:0;z-index:2;
+  background:radial-gradient(ellipse 92% 58% at 50% 24%,transparent 0%,rgba(4,4,5,.68) 58%,#040405 94%),
+             linear-gradient(180deg,rgba(3,3,4,.74),rgba(3,3,4,.44) 32%,rgba(3,3,4,.72) 66%,#040405);
 }
 .amb-layer{
-  position:absolute;inset:-14%;background-size:cover;background-position:center;
-  filter:blur(16em) brightness(.58) saturate(1.25);
+  position:absolute;inset:-20%;background-size:cover;background-position:center;
+  filter:blur(26em) brightness(.36) saturate(1.12);
   opacity:0;transition:opacity .7s ease;
 }
 .amb-layer.is-on{opacity:1}
@@ -226,11 +231,11 @@
 .app-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.8em;padding:0 3.6em}
 .app-grid-cat .ac-cat{aspect-ratio:4/5}
 
-/* Floating black & gold Dock with sliding gold pill (SetaneHome.Dock) */
+/* Floating borderless black & gold Dock with sliding gold pill (SetaneHome.Dock 3.8.64) */
 .mini-dock{
   position:absolute;left:3.4em;right:3.4em;bottom:5.2em;height:15.4em;z-index:6;
   border-radius:99em;padding:1.4em;background:#0a0a0a;
-  border:1px solid #f5c84c99;box-shadow:0 2.5em 5em #000c;
+  border:0;box-shadow:0 2.5em 5em #000c;
   display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
   transition:opacity .25s,visibility .25s;
 }
@@ -242,11 +247,11 @@
 }
 .mini-dock button{
   position:relative;z-index:1;height:100%;border:0;background:none;
-  display:grid;place-items:center;color:#d6d6d6;cursor:pointer;
+  display:grid;place-items:center;color:#f5c84c;cursor:pointer;
   transition:color .2s;
 }
 .mini-dock button.on{color:#070707}
-.mini-dock button:hover:not(.on){color:#fff}
+.mini-dock button:hover:not(.on){color:#ffe082}
 .mini-dock .ic{width:5.4em;height:5.4em;stroke-width:1.95}
 .mini-dock button[data-dock="home"].on .ic,
 .mini-dock button[data-dock="fav"].on .ic{fill:currentColor}
