@@ -56,7 +56,7 @@ nav a[aria-current]::after{transform:translateX(-50%) scaleX(1)}
 .hero h1{font-family:Geist,Arial,sans-serif;font-weight:700;font-size:clamp(3.6rem,6.25vw,7rem);line-height:.94;letter-spacing:-.045em;text-transform:none;margin:.24em 0 .28em -.025em}
 .hero h1 em{display:block;font-family:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 96;font-size:1.08em;line-height:.94;letter-spacing:-.018em;margin-top:-.05em;color:var(--yellow)}
 .hero-copy p,.app-info p{color:#d4d3d3;font-size:clamp(1.045rem,1.35vw,1.37rem);line-height:1.54;font-weight:400;letter-spacing:-.012em}
-.hero-copy p{max-width:min(36vw,555px);text-wrap:pretty}
+.hero-copy p{max-width:min(33vw,460px);font-size:clamp(.88rem,1.02vw,1.04rem);line-height:1.55;text-wrap:pretty}
 .actions{gap:15px;flex-wrap:wrap;margin-top:clamp(25px,2.25vw,38px)}
 .btn{border-radius:50px;border:1px solid transparent;display:inline-flex;justify-content:center;gap:11px;font-size:clamp(.98rem,1.145vw,1.2rem);font-weight:650;letter-spacing:-.015em;min-height:clamp(54px,4.15vw,66px);padding:0 clamp(23px,2vw,34px);white-space:nowrap;transition:transform .25s,box-shadow .25s,border-color .25s,background-color .25s}
 .btn .ic{stroke-width:2.1}
@@ -245,7 +245,7 @@ dialog[data-view="poster"] img{width:100%}
   .hero-copy{text-align:center}
   .hero-copy .kicker{justify-content:center;font-size:.69rem;letter-spacing:.26em;gap:9px}
   .hero h1{font-size:clamp(2.75rem,11.2vw,4.15rem);line-height:.96;letter-spacing:-.042em;margin:.28em 0 .3em}
-  .hero-copy p{max-width:440px;margin:auto;font-size:1rem;line-height:1.53;text-wrap:balance}
+  .hero-copy p{max-width:360px;margin:auto;font-size:.86rem;line-height:1.52;text-wrap:balance}
   .actions,.version{justify-content:center}
   .actions{margin-top:21px}
   .actions .btn{padding-inline:21px;font-size:.97rem}
@@ -295,7 +295,7 @@ dialog[data-view="poster"] img{width:100%}
   .empty .btn,.detail .btn{margin-top:15px}
 }
 @media(max-width:445px){.actions .btn{font-size:.91rem;padding-inline:16px}.actions{gap:9px}.section-tools .circle{display:none}.app-modes button{padding-inline:12px}}
-@media(max-width:370px){.actions .btn{font-size:.84rem;padding-inline:12px;gap:6px}.btn .ic{width:18px;height:18px}.switcher button,.app-modes button{font-size:.82rem;padding-inline:10px}.hero-copy p{font-size:.94rem}.hero h1{font-size:10.8vw}.hero-inner{margin-top:-48px}.canvas-wrap{height:320px}.version{font-size:.78rem}}
+@media(max-width:370px){.actions .btn{font-size:.84rem;padding-inline:12px;gap:6px}.btn .ic{width:18px;height:18px}.switcher button,.app-modes button{font-size:.82rem;padding-inline:10px}.hero-copy p{font-size:.82rem}.hero h1{font-size:10.8vw}.hero-inner{margin-top:-48px}.canvas-wrap{height:320px}.version{font-size:.78rem}}
 @media(hover:none){.save{opacity:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .hero-copy p{text-wrap:balance}
