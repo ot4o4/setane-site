@@ -1,11 +1,11 @@
 {
-  "code": 159,
-  "name": "3.8.70",
-  "versionCode": 159,
-  "versionName": "3.8.70",
-  "url": "https://setane.ot404.com/SETANE-3.8.70.apk",
-  "sha256": "372b1f099e207d9ab1837c6eebfc1040983f8696e721d9e0a1f375474eab4e80",
-  "notes": "Affiches uniques adaptées à chaque chaîne (120 visuels dédiés + bassins thématiques), vue Android TV repensée façon Stremio sans carrousel en haut, et écran code d'accès refondu.",
-  "note": "Affiches uniques adaptées à chaque chaîne (120 visuels dédiés + bassins thématiques), vue Android TV repensée façon Stremio sans carrousel en haut, et écran code d'accès refondu.",
-  "publie": "2026-12-20T10:14:00Z"
+  "code": 163,
+  "name": "3.8.74",
+  "versionCode": 163,
+  "versionName": "3.8.74",
+  "url": "https://setane.ot404.com/SETANE-3.8.74.apk",
+  "sha256": "9acb2a40e9834c402c401ec899fe0b1b79ffaa7557c9fd4921367bd9f63eccf9",
+  "notes": "Films & Séries par addon Stremio : nouvel onglet Films en TV (addon du dépôt SETANE — French Stream — par défaut, Cinemeta ou Stream Fusion Reborn dans Paramètres), 10 onglets tenant sur la barre TV, titres sous les affiches.",
+  "note": "Films & Séries par addon Stremio : nouvel onglet Films en TV (addon du dépôt SETANE — French Stream — par défaut, Cinemeta ou Stream Fusion Reborn dans Paramètres), 10 onglets tenant sur la barre TV, titres sous les affiches.",
+  "publie": "2026-12-20T21:15:04Z"
 }
