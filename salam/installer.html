@@ -53,6 +53,7 @@ small a{color:#F5C84C;text-decoration:none}
   <!-- iPhone / iPad -->
   <section id="ios" hidden>
     <a class="btn" id="profile" href="setane.mobileconfig">INSTALLER SUR MON IPHONE</a>
+    <div class="ok" id="iosDone" style="padding:14px 16px;border-radius:16px;background:rgba(111,211,164,.12);border:1px solid rgba(111,211,164,.35);text-align:left;line-height:1.45">✓ Profil téléchargé : ouvrez <b>Réglages</b> → <b>Profil téléchargé</b> tout en haut → <b>Installer</b>.</div>
     <div class="steps">
       <h2>Ensuite, 3 gestes</h2>
       <div class="step"><span class="n">1</span><span>Touchez <b>Autoriser</b> : le profil SETANE se télécharge.</span></div>
@@ -86,7 +87,7 @@ small a{color:#F5C84C;text-decoration:none}
     <button class="btn ghost" id="pwa2" hidden>Installer sur cet ordinateur</button>
     <div class="steps">
       <h2>Sur téléphone</h2>
-      <div class="step"><span class="n">1</span><span>Ouvrez <b>hermes11.vps.webdock.cloud/setane/installer</b> sur le téléphone.</span></div>
+      <div class="step"><span class="n">1</span><span>Ouvrez <b>setane.ot404.com/salam/</b> sur le téléphone.</span></div>
       <div class="step"><span class="n">2</span><span>iPhone : avec <b>Safari</b>. Android : avec <b>Chrome</b>.</span></div>
     </div>
   </section>
@@ -95,7 +96,7 @@ small a{color:#F5C84C;text-decoration:none}
 
   <small>Le profil iPhone ajoute seulement l'icône SETANE : il n'a accès à aucune donnée. iOS l'indique
     « non vérifié » car il n'est pas signé par Apple.<br>
-    Code d'accès : 10 000 F CFA · <a href="https://wa.me/221772947958">WhatsApp +221 77 294 79 58</a></small>
+    <a href="./">Retour à SETANE</a> · Code d'accès : 10 000 F CFA · <a href="https://wa.me/221772947958">WhatsApp +221 77 294 79 58</a></small>
 </main>
 <script>
 const ua = navigator.userAgent;
@@ -112,6 +113,14 @@ if (ios && inApp) {
 document.getElementById('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(location.href); document.getElementById('copy').textContent = 'Lien copié ✓'; } catch (e) {}
 };
+const prof = document.getElementById('profile');
+if (prof) prof.addEventListener('click', () => {
+  if (!ios) return;
+  setTimeout(() => {
+    const d = document.getElementById('iosDone');
+    if (d) { d.style.display = 'block'; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }, 1200);
+});
 // Android / ordinateur : vraie installation en un geste (Chrome)
 let ev = null;
 addEventListener('beforeinstallprompt', (e) => {
