@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Installer SETANE</title>
+<meta name="theme-color" content="#0B0A08">
+<meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.ttf)}
+@font-face{font-family:Bebas;src:url(fonts/BebasNeue-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:#0B0A08;color:#F3EAD6;font-family:Poppins,system-ui,sans-serif;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(245,200,76,.16),rgba(0,0,0,0) 60%),#0B0A08}
+main{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 34px) 22px 40px;text-align:center}
+.logo{width:96px;height:96px;border-radius:24px;box-shadow:0 0 0 7px rgba(245,200,76,.12),0 14px 30px rgba(0,0,0,.5)}
+h1{font-family:Bebas,Poppins;font-weight:400;font-size:40px;letter-spacing:.1em;color:#F5C84C;margin:20px 0 2px}
+.sub{color:#9A927F;font-size:14px;margin-bottom:28px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:999px;border:0;
+  font:700 15px Poppins,sans-serif;letter-spacing:.08em;text-decoration:none;color:#17120A;cursor:pointer;
+  background:linear-gradient(180deg,#F9D25E,#EDB935);box-shadow:0 0 0 5px rgba(245,200,76,.12),0 10px 22px rgba(0,0,0,.4)}
+.btn.ghost{background:rgba(255,255,255,.06);color:#F3EAD6;border:1.5px solid rgba(255,255,255,.16);box-shadow:none;margin-top:12px}
+.steps{text-align:left;margin:26px 0 0;padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.steps h2{font-size:13px;letter-spacing:.14em;color:#F5C84C;margin-bottom:12px;text-transform:uppercase}
+.step{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;margin:10px 0;color:#E6DECD}
+.step b{color:#fff}
+.n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;
+  background:#F5C84C;color:#17120A}
+.warn{display:none;margin:0 0 18px;padding:14px;border-radius:14px;background:rgba(240,162,60,.12);border:1px solid rgba(240,162,60,.45);
+  color:#F7C98C;font-size:14px;line-height:1.45;text-align:left}
+.ok{display:none;margin-top:18px;color:#6FD3A4;font-size:14px}
+small{display:block;margin-top:26px;color:#7A7364;font-size:12px;line-height:1.5}
+small a{color:#F5C84C;text-decoration:none}
+.sh{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin:0 2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon-180.png" alt="SETANE">
+  <h1>SETANE</h1>
+  <p class="sub">La TV du monde en direct — installez l'application</p>
+
+  <!-- navigateur intégré (WhatsApp, Facebook, Chrome sur iPhone…) : il faut Safari -->
+  <div class="warn" id="inapp">
+    Ouvrez cette page dans <b>Safari</b> pour installer SETANE :<br>
+    touchez <b>⋯</b> ou <b>Partager</b> puis <b>« Ouvrir dans Safari »</b>.<br>
+    <button class="btn ghost" id="copy" style="margin-top:12px;height:46px">Copier le lien</button>
+  </div>
+
+  <!-- iPhone / iPad -->
+  <section id="ios" hidden>
+    <div class="steps" style="margin-top:0">
+      <h2>En 2 gestes (sans aller dans Réglages)</h2>
+      <div class="step"><span class="n">1</span><span>Touchez <b>Partager</b>
+        <svg class="sh" viewBox="0 0 24 24" fill="none" stroke="#F5C84C" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> en bas de Safari (ou en haut à droite sur Chrome iPhone).</span></div>
+      <div class="step"><span class="n">2</span><span>Choisissez <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b>. L'icône SETANE s'ouvre ensuite en plein écran, sans code et sans Réglages.</span></div>
+    </div>
+    <a class="btn" href="./" style="margin-top:18px">OUVRIR SETANE</a>
+    <details class="steps" style="margin-top:18px">
+      <summary style="cursor:pointer;font-size:13px;letter-spacing:.08em;color:#9A927F;text-transform:uppercase;list-style:none">Option avancée : installer via profil iOS</summary>
+      <a class="btn ghost" id="profile" href="setane.mobileconfig" style="margin-top:14px">TÉLÉCHARGER LE PROFIL</a>
+      <div class="ok" id="iosDone" style="padding:14px 16px;border-radius:16px;background:rgba(111,211,164,.12);border:1px solid rgba(111,211,164,.35);text-align:left;line-height:1.45">✓ Profil téléchargé : ouvrez <b>Réglages</b> → <b>Profil téléchargé</b> tout en haut → <b>Installer</b>.</div>
+      <div class="step"><span class="n">1</span><span>Touchez <b>Autoriser</b> : le profil SETANE se télécharge.</span></div>
+      <div class="step"><span class="n">2</span><span>Ouvrez <b>Réglages</b> → <b>Profil téléchargé</b> (tout en haut).</span></div>
+      <div class="step"><span class="n">3</span><span>Touchez <b>Installer</b> (code de l'iPhone), puis <b>Installer</b>.</span></div>
+    </details>
+  </section>
+
+  <!-- Android -->
+  <section id="android" hidden>
+    <a class="btn" href="https://setane.ot404.com/SETANE-3.8.67.apk">TÉLÉCHARGER L'APPLICATION</a>
+    <button class="btn ghost" id="pwa" hidden>Installer la version web</button>
+    <div class="steps">
+      <h2>Installation Android</h2>
+      <div class="step"><span class="n">1</span><span>Ouvrez le fichier <b>SETANE.apk</b> téléchargé.</span></div>
+      <div class="step"><span class="n">2</span><span>Si Android le demande : <b>Paramètres</b> → autoriser <b>cette source</b>.</span></div>
+      <div class="step"><span class="n">3</span><span>Touchez <b>Installer</b>. Les mises à jour se font ensuite dans l'application.</span></div>
+    </div>
+  </section>
+
+  <!-- ordinateur -->
+  <section id="desktop" hidden>
+    <a class="btn" href="./">OUVRIR SETANE</a>
+    <button class="btn ghost" id="pwa2" hidden>Installer sur cet ordinateur</button>
+    <div class="steps">
+      <h2>Sur téléphone</h2>
+      <div class="step"><span class="n">1</span><span>Ouvrez <b>setane.ot404.com/salam/</b> sur le téléphone.</span></div>
+      <div class="step"><span class="n">2</span><span>iPhone : avec <b>Safari</b>. Android : avec <b>Chrome</b>.</span></div>
+    </div>
+  </section>
+
+  <p class="ok" id="done">✓ SETANE est installée. Ouvrez-la depuis l'écran d'accueil.</p>
+
+  <small>Le profil iPhone ajoute seulement l'icône SETANE : il n'a accès à aucune donnée. iOS l'indique
+    « non vérifié » car il n'est pas signé par Apple.<br>
+    <a href="./">Retour à SETANE</a> · Code d'accès : 10 000 F CFA · <a href="https://wa.me/221772947958">WhatsApp +221 77 294 79 58</a></small>
+</main>
+<script>
+const ua = navigator.userAgent;
+const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const android = /Android/.test(ua);
+const inApp = /CriOS|FxiOS|EdgiOS|GSA|FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok/.test(ua);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (standalone) location.replace('./');
+document.getElementById(ios ? 'ios' : android ? 'android' : 'desktop').hidden = false;
+if (ios && inApp) {
+  document.getElementById('inapp').style.display = 'block';
+  document.getElementById('profile').style.opacity = '.45';
+}
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); document.getElementById('copy').textContent = 'Lien copié ✓'; } catch (e) {}
+};
+const prof = document.getElementById('profile');
+if (prof) prof.addEventListener('click', () => {
+  if (!ios) return;
+  setTimeout(() => {
+    const d = document.getElementById('iosDone');
+    if (d) { d.style.display = 'block'; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }, 1200);
+});
+// Android / ordinateur : vraie installation en un geste (Chrome)
+let ev = null;
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); ev = e;
+  for (const id of ['pwa', 'pwa2']) document.getElementById(id).hidden = false;
+});
+for (const id of ['pwa', 'pwa2']) document.getElementById(id).onclick = async () => {
+  if (!ev) return; ev.prompt(); const r = await ev.userChoice; if (r.outcome === 'accepted') document.getElementById('done').style.display = 'block';
+};
+addEventListener('appinstalled', () => { document.getElementById('done').style.display = 'block'; });
+</script>
+</body>
+</html>

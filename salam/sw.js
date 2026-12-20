@@ -1,7 +1,7 @@
 /* Mise en cache de la coquille : l'app s'ouvre même en réseau faible.
  * Ne touche jamais aux flux vidéo, aux playlists HLS ni aux requêtes externes (évite les coupures et le quota iOS). */
-const CACHE = 'setane-1797752033';
-const SHELL = ['./', 'index.html', 'app.css?v=3871', 'app.js', 'hls.min.js', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'logo_setane.png', 'installer.html', 'manifest.webmanifest'];
+const CACHE = 'setane-v3872';
+const SHELL = ['./', 'index.html', 'app.css?v=3872', 'app.js?v=3872', 'hls.min.js', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'logo_setane.png', 'installer.html', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

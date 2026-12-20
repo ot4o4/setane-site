@@ -291,26 +291,33 @@
   startMorphs();
   playback();
 
-  // Ouverture aquarelle du portrait OTlabs (même effet que control.ot404.com)
+  // Animation d'arrivée du personnage cartoon OTlabs (se déplace puis pose sa main sur l'épaule)
   const bioArt=$('.bio-art');
-  const sk=bioArt&&$('.sk',bioArt);
-  const firstAnim=sk&&$('#skA1',sk);
-  if(bioArt&&sk&&firstAnim&&typeof firstAnim.beginElement==='function'&&!reduced.matches&&'IntersectionObserver' in window){
+  const bioVid=bioArt&&$('.bio-anim',bioArt);
+  if(bioArt&&bioVid&&!reduced.matches&&!saveData&&'IntersectionObserver' in window){
+    let played=false;
     bioArt.classList.add('armed');
-    const imgs=[...sk.querySelectorAll('image[data-href]')];
-    let loading=null;
-    const load=()=>loading||(loading=Promise.all(imgs.map(im=>new Promise(ok=>{
-      const pre=new Image();pre.onload=pre.onerror=ok;pre.src=im.dataset.href;im.setAttribute('href',im.dataset.href);
-    }))));
-    const near=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near.disconnect();load();}},{rootMargin:'600px 0px'});
-    near.observe(bioArt);
-    const bioIo=new IntersectionObserver(async es=>{
-      if(!es.some(e=>e.isIntersecting))return;
+    const playEntrance=()=>{
+      bioArt.classList.add('playing');
+      bioArt.classList.remove('armed');
+      try{bioVid.currentTime=0;}catch{}
+      const p=bioVid.play();
+      if(p&&typeof p.catch==='function'){
+        p.catch(()=>{bioArt.classList.remove('playing','armed');});
+      }
+    };
+    bioVid.addEventListener('ended',()=>{
+      bioArt.classList.remove('playing','armed');
+    });
+    bioArt.addEventListener('click',()=>{
+      playEntrance();
+    });
+    const bioIo=new IntersectionObserver(es=>{
+      if(played||!es.some(e=>e.isIntersecting))return;
+      played=true;
       bioIo.disconnect();
-      await Promise.race([load(),new Promise(ok=>setTimeout(ok,2200))]);
-      firstAnim.beginElement();
-      setTimeout(()=>bioArt.classList.remove('armed'),3200);
-    },{threshold:.3});
+      playEntrance();
+    },{threshold:.35});
     bioIo.observe(bioArt);
   }
 })();
