@@ -52,21 +52,21 @@ small a{color:#F5C84C;text-decoration:none}
 
   <!-- iPhone / iPad -->
   <section id="ios" hidden>
-    <a class="btn" id="profile" href="setane.mobileconfig">INSTALLER SUR MON IPHONE</a>
-    <div class="ok" id="iosDone" style="padding:14px 16px;border-radius:16px;background:rgba(111,211,164,.12);border:1px solid rgba(111,211,164,.35);text-align:left;line-height:1.45">✓ Profil téléchargé : ouvrez <b>Réglages</b> → <b>Profil téléchargé</b> tout en haut → <b>Installer</b>.</div>
-    <div class="steps">
-      <h2>Ensuite, 3 gestes</h2>
+    <div class="steps" style="margin-top:0">
+      <h2>En 2 gestes (sans aller dans Réglages)</h2>
+      <div class="step"><span class="n">1</span><span>Touchez <b>Partager</b>
+        <svg class="sh" viewBox="0 0 24 24" fill="none" stroke="#F5C84C" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> en bas de Safari (ou en haut à droite sur Chrome iPhone).</span></div>
+      <div class="step"><span class="n">2</span><span>Choisissez <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b>. L'icône SETANE s'ouvre ensuite en plein écran, sans code et sans Réglages.</span></div>
+    </div>
+    <a class="btn" href="./" style="margin-top:18px">OUVRIR SETANE</a>
+    <details class="steps" style="margin-top:18px">
+      <summary style="cursor:pointer;font-size:13px;letter-spacing:.08em;color:#9A927F;text-transform:uppercase;list-style:none">Option avancée : installer via profil iOS</summary>
+      <a class="btn ghost" id="profile" href="setane.mobileconfig" style="margin-top:14px">TÉLÉCHARGER LE PROFIL</a>
+      <div class="ok" id="iosDone" style="padding:14px 16px;border-radius:16px;background:rgba(111,211,164,.12);border:1px solid rgba(111,211,164,.35);text-align:left;line-height:1.45">✓ Profil téléchargé : ouvrez <b>Réglages</b> → <b>Profil téléchargé</b> tout en haut → <b>Installer</b>.</div>
       <div class="step"><span class="n">1</span><span>Touchez <b>Autoriser</b> : le profil SETANE se télécharge.</span></div>
       <div class="step"><span class="n">2</span><span>Ouvrez <b>Réglages</b> → <b>Profil téléchargé</b> (tout en haut).</span></div>
-      <div class="step"><span class="n">3</span><span>Touchez <b>Installer</b> (code de l'iPhone), puis <b>Installer</b>. L'icône SETANE apparaît sur l'écran d'accueil.</span></div>
-    </div>
-    <div class="steps">
-      <h2>Ou sans profil</h2>
-      <div class="step"><span class="n">1</span><span>Touchez <b>Partager</b>
-        <svg class="sh" viewBox="0 0 24 24" fill="none" stroke="#F5C84C" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> en bas de Safari.</span></div>
-      <div class="step"><span class="n">2</span><span>Choisissez <b>« Sur l'écran d'accueil »</b>.</span></div>
-      <div class="step"><span class="n">3</span><span>Touchez <b>Ajouter</b>.</span></div>
-    </div>
+      <div class="step"><span class="n">3</span><span>Touchez <b>Installer</b> (code de l'iPhone), puis <b>Installer</b>.</span></div>
+    </details>
   </section>
 
   <!-- Android -->
