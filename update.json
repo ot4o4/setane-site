@@ -1,11 +1,11 @@
 {
-  "code": 158,
-  "name": "3.8.69",
-  "versionCode": 158,
-  "versionName": "3.8.69",
-  "url": "https://setane.ot404.com/SETANE-3.8.69.apk",
-  "sha256": "0e2b48bd3e6810e2ab5369d5f49ac07d7309c60c2f4c03f509a0ad3e60267ff2",
-  "notes": "Correction alerte Play Protect + animation d'ouverture façon Kya Madd",
-  "note": "Correction alerte Play Protect + animation d'ouverture façon Kya Madd",
-  "publie": "2026-12-20T08:36:28Z"
+  "code": 159,
+  "name": "3.8.70",
+  "versionCode": 159,
+  "versionName": "3.8.70",
+  "url": "https://setane.ot404.com/SETANE-3.8.70.apk",
+  "sha256": "372b1f099e207d9ab1837c6eebfc1040983f8696e721d9e0a1f375474eab4e80",
+  "notes": "Affiches uniques adaptées à chaque chaîne (120 visuels dédiés + bassins thématiques), vue Android TV repensée façon Stremio sans carrousel en haut, et écran code d'accès refondu.",
+  "note": "Affiches uniques adaptées à chaque chaîne (120 visuels dédiés + bassins thématiques), vue Android TV repensée façon Stremio sans carrousel en haut, et écran code d'accès refondu.",
+  "publie": "2026-12-20T10:14:00Z"
 }

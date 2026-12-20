@@ -74,30 +74,62 @@ function ensureKey() {
   return keying;
 }
 
+function syncOtpSlots() {
+  const inp = $('#code');
+  if (!inp) return;
+  const digits = (inp.value || '').replace(/\D/g, '').slice(0, 6);
+  if (inp.value !== digits) inp.value = digits;
+  const focused = document.activeElement === inp;
+  const slots = document.querySelectorAll('#otpWrap .otp-d');
+  slots.forEach((slot, i) => {
+    const ch = digits[i] || '';
+    slot.textContent = ch;
+    slot.classList.toggle('filled', !!ch);
+    slot.classList.toggle('on', focused && i === Math.min(digits.length, 5));
+  });
+}
+
 function showBlocked(on, msg) {
-  $('#blocked').classList.toggle('on', on);
-  if (msg !== undefined) $('#codeErr').textContent = msg || '';
-  if (on) setTimeout(() => $('#code').focus(), 200);
+  const el = $('#blocked');
+  el.classList.toggle('on', on);
+  const wrap = $('#otpWrap');
+  const card = $('#agCard');
+  if (msg !== undefined) {
+    $('#codeErr').textContent = msg || '';
+    if (wrap) wrap.classList.toggle('err', !!msg);
+    if (msg && card) {
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    }
+  }
+  syncOtpSlots();
+  if (on) setTimeout(() => { $('#code').focus(); syncOtpSlots(); }, 220);
 }
 async function submitCode() {
   const code = ($('#code').value || '').replace(/\D/g, '');
-  if (code.length !== 6) return showBlocked(true, 'Le code fait 6 chiffres.');
-  $('#btnCode').disabled = true;
+  if (code.length !== 6) return showBlocked(true, 'Entrez les 6 chiffres de votre code.');
+  const btn = $('#btnCode');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="sp" aria-hidden="true"></i><span>Vérification…</span>';
   try {
     const r = await fetch(API + '/v1/webcode', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ code, deviceId: deviceId() }),
     });
     const j = await r.json();
-    if (!j.ok) return showBlocked(true, j.error || 'Code refusé.');
+    if (!j.ok) return showBlocked(true, j.error || 'Code refusé. Vérifiez les 6 chiffres.');
     localStorage.setItem(KEY_TOK, j.token);
     if (j.key) localStorage.setItem(KEY_WKEY, j.key);
     if (j.number) toast('Appareil ' + j.number + ' activé');
-    showBlocked(false);
+    showBlocked(false, '');
     loadCatalog();
   } catch (e) {
     showBlocked(true, 'Connexion impossible. Réessayez.');
-  } finally { $('#btnCode').disabled = false; }
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<span>Ouvrir SETANE</span>';
+  }
 }
 
 /* ------------------------------------------------------------------ onglets & catalogue */
@@ -320,41 +352,155 @@ function logoSrc(c) {
   return l.startsWith('https:') ? l : '';
 }
 
-/* Affiche thématique adaptée à chaque chaîne (exact Setane 3.8.65 / 3.8.66) */
+/* Affiche unique par chaîne (120 affiches dédiées) + bassins thématiques variés pour tout le catalogue */
+const CHANNEL_ART = {
+  'rewmi tv': 'ch-rewmi-tv', 'seneweb tv': 'ch-seneweb-tv', 'sunulabel tv': 'ch-sunulabel-tv',
+  'gms tv': 'ch-gms-tv', 'a2i tv': 'ch-a2i-tv', 'touba tv': 'ch-touba-tv',
+  'real madrid tv': 'ch-real-madrid-tv', 'red bull tv': 'ch-red-bull-tv', 'trace sport stars': 'ch-trace-sport-stars',
+  'pfl mma': 'ch-pfl-mma', 'fightbox': 'ch-fightbox', 'tennis channel': 'ch-tennis-channel',
+  'cbs sports hq': 'ch-cbs-sports-hq', 'nbc sports now': 'ch-nbc-sports-now',
+  'sportitalia solocalcio': 'ch-sportitalia-solocalcio', 'motorvision': 'ch-motorvision',
+  'bein sports xtra en español': 'ch-bein-sports-xtra-en-espanol',
+  'sony one hits comedie': 'ch-sony-one-hits-comedie', 'sony one blacklist': 'ch-sony-one-blacklist',
+  'sony one favoris': 'ch-sony-one-favoris', 'sony movies': 'ch-sony-movies', 'cine sony': 'ch-cine-sony',
+  'cine action by pluto tv': 'ch-cine-action-by-pluto-tv', 'cine by pluto tv': 'ch-cine-by-pluto-tv',
+  'cine thrillers by pluto tv': 'ch-cine-thrillers-by-pluto-tv', 'cine sci-fi by pluto tv': 'ch-cine-sci-fi-by-pluto-tv',
+  'cine horreur by pluto tv': 'ch-cine-horreur-by-pluto-tv', 'cine romance by pluto tv': 'ch-cine-romance-by-pluto-tv',
+  "cine d'asie by pluto tv": 'ch-cine-dasie-by-pluto-tv', 'cine western by pluto tv': 'ch-cine-western-by-pluto-tv',
+  'africanews french': 'ch-africanews-french', 'bfm tv': 'ch-bfm-tv', 'franceinfo': 'ch-franceinfo',
+  'euronews french': 'ch-euronews-french', 'cnews': 'ch-cnews', 'tv5monde info': 'ch-tv5monde-info',
+  'bfm business': 'ch-bfm-business', 'i24news french': 'ch-i24news-french', 'afrique media': 'ch-afrique-media',
+  'trace latina': 'ch-trace-latina', 'a2i music': 'ch-a2i-music',
+  'qello concerts by stingray': 'ch-qello-concerts-by-stingray', 'stingray iconcerts': 'ch-stingray-iconcerts',
+  'stingray djazz': 'ch-stingray-djazz', 'stingray smooth jazz': 'ch-stingray-smooth-jazz',
+  'stingray classic rock': 'ch-stingray-classic-rock', 'stingray hit list': 'ch-stingray-hit-list',
+  "stingray nothin' but 90s": 'ch-stingray-nothin-but-90s', "stingray everything '80s": 'ch-stingray-everything-80s',
+  'stingray karaoke': 'ch-stingray-karaoke',
+  'one piece fr': 'ch-one-piece-fr', 'naruto': 'ch-naruto', 'naruto shippuden': 'ch-naruto-shippuden',
+  'detective conan france': 'ch-detective-conan-france', "bob l'eponge": 'ch-bob-leponge',
+  'inazuma eleven': 'ch-inazuma-eleven', 'mr bean animated fr': 'ch-mr-bean-animated-fr',
+  'adn tv+': 'ch-adn-tv', 'crunchyroll': 'ch-crunchyroll', 'pluto tv super kids': 'ch-pluto-tv-super-kids',
+  'pluto tv toons fr': 'ch-pluto-tv-toons-fr', 'tivi5monde': 'ch-tivi5monde',
+  'rmc decouverte': 'ch-rmc-decouverte', 'rmc story': 'ch-rmc-story',
+  'pluto tv histoire': 'ch-pluto-tv-histoire', 'pluto tv animaux': 'ch-pluto-tv-animaux',
+  'pluto tv aventure': 'ch-pluto-tv-aventure', 'love nature': 'ch-love-nature',
+  'tv5monde chefs': 'ch-tv5monde-chefs', 'voyages & saveurs': 'ch-voyages-saveurs',
+  'bbc travel': 'ch-bbc-travel', 'the jamie oliver channel': 'ch-the-jamie-oliver-channel',
+  'dossiers fbi': 'ch-dossiers-fbi',
+  'pluto tv cuisine': 'ch-pluto-tv-cuisine', "pluto tv 90's classics": 'ch-pluto-tv-90s-classics',
+  'pluto tv anime go!': 'ch-pluto-tv-anime-go', 'pluto tv brigade criminelle': 'ch-pluto-tv-brigade-criminelle',
+  "fashiontv paris l'original": 'ch-fashiontv-paris-loriginal', 'gusto tv': 'ch-gusto-tv',
+  'generations tv': 'ch-generations-tv', 'france inter (vidéo)': 'ch-france-inter-video',
+  'le figaro tv ile-de-france': 'ch-le-figaro-tv-ile-de-france', 'kajou tv': 'ch-kajou-tv',
+  'africa 24 sport': 'ch-africa-24-sport', 'crtv sports and entertainment sd': 'ch-crtv-sports-and-entertainment-sd',
+  'ivoire channel': 'ch-ivoire-channel', 'espace tv': 'ch-espace-tv', 'savane tv': 'ch-savane-tv',
+  'tele sahel': 'ch-tele-sahel', 'rtnb tv': 'ch-rtnb-tv', 'tvc benin': 'ch-tvc-benin',
+  'cam 10 tv': 'ch-cam-10-tv', 'balafon tv': 'ch-balafon-tv', 'afrik info tv': 'ch-afrik-info-tv',
+  'eden tv': 'ch-eden-tv',
+  'alarabiya': 'ch-alarabiya', 'al hadath': 'ch-al-hadath', 'al araby tv': 'ch-al-araby-tv',
+  'al arabiya business': 'ch-al-arabiya-business', 'al jazeera mubasher': 'ch-al-jazeera-mubasher',
+  'al24 news': 'ch-al24-news', 'al ekhbariya': 'ch-al-ekhbariya', 'al ghad tv': 'ch-al-ghad-tv',
+  'bahrain sports 1': 'ch-bahrain-sports-1',
+};
+
+const ART_POOLS = {
+  foot: ['ch-bein', 'ch-fifa', 'ch-real-madrid-tv', 'ch-sportitalia-solocalcio', 'ch-africa-24-sport', 'ch-lequipe', 'sport'],
+  combat: ['ch-pfl-mma', 'ch-fightbox', 'ch-trace-sport-stars'],
+  auto: ['ch-motorvision', 'ch-bahrain-sports-1', 'ch-red-bull-tv', 'ch-bein-sports-xtra-en-espanol'],
+  sport: ['ch-tennis-channel', 'ch-nbc-sports-now', 'ch-cbs-sports-hq', 'ch-lequipe', 'ch-red-bull-tv', 'ch-trace-sport-stars', 'ch-crtv-sports-and-entertainment-sd', 'ch-bein', 'ch-fifa', 'ch-real-madrid-tv', 'sport'],
+  action: ['ch-sony', 'ch-cine-action-by-pluto-tv', 'ch-sony-movies', 'sony'],
+  thriller: ['ch-cine-thrillers-by-pluto-tv', 'ch-sony-one-blacklist', 'ch-pluto-tv-brigade-criminelle', 'ch-dossiers-fbi'],
+  cine: ['ch-sony-movies', 'ch-cine-sony', 'ch-cine-by-pluto-tv', 'ch-sony-one-favoris', 'ch-cine-action-by-pluto-tv', 'ch-cine-thrillers-by-pluto-tv', 'ch-cine-romance-by-pluto-tv', 'ch-cine-sci-fi-by-pluto-tv', 'ch-sony-one-hits-comedie', 'ch-cine-dasie-by-pluto-tv', 'ch-cine-western-by-pluto-tv', 'cin', 'ser'],
+  anime: ['ch-one-piece-fr', 'ch-naruto', 'ch-naruto-shippuden', 'ch-detective-conan-france', 'ch-inazuma-eleven', 'ch-adn-tv', 'ch-crunchyroll', 'ch-pluto-tv-anime-go'],
+  kids: ['ch-bob-leponge', 'ch-mr-bean-animated-fr', 'ch-pluto-tv-super-kids', 'ch-pluto-tv-toons-fr', 'ch-tivi5monde', 'th-kids'],
+  jazz: ['ch-stingray-djazz', 'ch-stingray-smooth-jazz', 'th-jazz'],
+  rock: ['ch-stingray-classic-rock', 'ch-qello-concerts-by-stingray', 'ch-stingray-iconcerts'],
+  retro: ['ch-stingray-everything-80s', 'ch-stingray-nothin-but-90s', 'ch-pluto-tv-90s-classics'],
+  urban: ['ch-trace', 'ch-a2i-music', 'ch-generations-tv', 'ch-balafon-tv', 'trace'],
+  music: ['ch-stingray-hit-list', 'ch-stingray-iconcerts', 'ch-qello-concerts-by-stingray', 'ch-stingray-karaoke', 'ch-a2i-music', 'ch-stingray-classic-rock', 'ch-stingray-smooth-jazz', 'ch-trace-latina', 'th-musique'],
+  food: ['ch-tv5monde-chefs', 'ch-the-jamie-oliver-channel', 'ch-pluto-tv-cuisine', 'ch-gusto-tv', 'th-lifestyle'],
+  nature: ['ch-pluto-tv-animaux', 'ch-love-nature', 'ch-pluto-tv-aventure'],
+  travel: ['ch-voyages-saveurs', 'ch-bbc-travel', 'ch-pluto-tv-aventure'],
+  doc: ['ch-rmc-decouverte', 'ch-rmc-story', 'ch-pluto-tv-histoire', 'ch-pluto-tv-aventure', 'ch-love-nature', 'arte', 'th-doc'],
+  biz: ['ch-bfm-business', 'ch-al-arabiya-business'],
+  infoAfr: ['ch-africa24', 'ch-africanews-french', 'ch-afrique-media', 'ch-afrik-info-tv'],
+  infoAra: ['ch-aljazeera', 'ch-alarabiya', 'ch-al-hadath', 'ch-al-araby-tv', 'ch-al-jazeera-mubasher', 'ch-al24-news', 'ch-al-ekhbariya', 'ch-al-ghad-tv'],
+  info: ['ch-france24', 'ch-bfm-tv', 'ch-franceinfo', 'ch-cnews', 'ch-euronews-french', 'ch-tv5monde-info', 'ch-i24news-french', 'ch-le-figaro-tv-ile-de-france', 'th-info'],
+  sen: ['ch-tfm', 'ch-rts1', 'ch-sentv', 'ch-walf', 'ch-2stv', 'ch-7tv', 'ch-leral', 'ch-rts2', 'ch-rewmi-tv', 'ch-seneweb-tv', 'ch-sunulabel-tv', 'ch-gms-tv', 'ch-a2i-tv', 'ch-touba-tv', 'sen'],
+  afr: ['ch-africa-24-sport', 'ch-crtv-sports-and-entertainment-sd', 'ch-ivoire-channel', 'ch-espace-tv', 'ch-savane-tv', 'ch-tele-sahel', 'ch-rtnb-tv', 'ch-tvc-benin', 'ch-cam-10-tv', 'ch-balafon-tv', 'ch-afrik-info-tv', 'ch-eden-tv', 'ch-kajou-tv', 'afr'],
+  ara: ['ch-aljazeera', 'ch-alarabiya', 'ch-al-hadath', 'ch-al-araby-tv', 'ch-al-arabiya-business', 'ch-al-jazeera-mubasher', 'ch-al24-news', 'ch-al-ekhbariya', 'ch-al-ghad-tv', 'ch-bahrain-sports-1', 'ara'],
+  world: ['ch-france-inter-video', 'ch-le-figaro-tv-ile-de-france', 'ch-tv5monde-info', 'ch-euronews-french', 'ch-rmc-decouverte', 'ch-rmc-story', 'ch-bbc-travel', 'ch-voyages-saveurs', 'ch-fashiontv-paris-loriginal', 'fra', 'monde', 'div', 'plus'],
+};
+
+function pickPool(pool, seed) {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return pool[(h >>> 0) % pool.length];
+}
+
 function themeArtFor(c) {
-  const pick = PICKS.find((p) => lc(p.name) === lc(c.name));
-  if (pick) return { bg: `art/${pick.img}.webp`, lg: `art/${pick.lg}.webp`, icon: pick.icon };
   const n = lc(c.name), g = lc(c.group), cat = lc(c.cat);
   const all = `${n} ${cat} ${g}`;
-  let bg = 'plus';
-  if (hasAny(n, ['classica', 'mezzo', 'opera', 'opéra', 'symphon', 'philharm', 'classical', 'mozart', 'beethoven'])) bg = 'th-classique';
-  else if (hasAny(n, ['jazz', 'soul', 'blues', 'lounge', 'chill', 'qwest'])) bg = 'th-jazz';
-  else if (hasAny(n, ['trace', 'afro', 'hip-hop', 'hiphop', 'urban', 'bblack'])) bg = 'trace';
-  else if (hasAny(all, ['religion', 'coran', 'quran', 'islam', 'makkah', 'madinah', 'touba', 'mourid', 'al bayane', 'iqraa', 'kto', 'ewtn', 'gospel', 'bible', 'church', 'faith'])) bg = 'th-religion';
-  else if (hasAny(all, ['jeunesse', 'kids', 'enfant', 'cartoon', 'toon', 'anime', 'manga', 'disney', 'gulli', 'nick', 'tiji', 'boing', 'boomerang', 'junior', 'piwi'])) bg = 'th-kids';
-  else if (hasAny(all, ['sport', 'foot', 'fifa', 'bein', 'espn', 'eurosport', 'equipe', 'nba', 'nfl', 'ufc', 'fight', 'boxe', 'tennis', 'golf', 'moto', 'racing', 'rugby'])) bg = 'sport';
-  else if (hasAny(all, ['cuisine', 'cook', 'food', 'chef', 'kitchen', 'maison', 'déco', 'deco', 'fashion', 'mode ', 'lifestyle', 'art de vivre', 'tastemade', 'gastro'])) bg = 'th-lifestyle';
-  else if (n.includes('arte')) bg = 'arte';
-  else if (hasAny(all, ['doc', 'découverte', 'decouverte', 'nature', 'animal', 'science', 'histoire', 'history', 'planète', 'planete', 'nat geo', 'national geo', 'discovery', 'wild', 'voyage', 'travel', 'ushuaia', 'earth'])) bg = 'th-doc';
-  else if (hasAny(all, ['info', 'news', 'actualit', 'journal', 'bfm', 'cnews', 'lci', 'euronews', 'cnn', 'bbc ', 'france 24', 'al jazeera', 'bloomberg', 'cnbc', 'i24', 'africanews'])) bg = 'th-info';
-  else if (hasAny(all, ['musique', 'music', 'mtv', 'nrj', 'vevo', 'hits', 'rock', 'pop ', 'melody', 'rfm', 'mcm', 'club', 'concert', 'stingray'])) bg = 'th-musique';
-  else if (hasAny(all, ['sony'])) bg = 'sony';
-  else if (hasAny(all, ['série', 'serie', 'novela', 'drama', 'sitcom'])) bg = 'ser';
-  else if (hasAny(all, ['film', 'ciné', 'cine', 'movie', 'cinema', 'action', 'thriller', 'horreur', 'horror', 'western', 'hollywood', 'rakuten', 'paramount', 'tcm'])) bg = 'cin';
-  else if (hasAny(all, ['pluto'])) bg = 'plu';
-  else if (hasAny(all, ['divertissement', 'comédie', 'comedy', 'humour', 'gaming', 'esport'])) bg = 'div';
-  else if (hasAny(all, ['sénégal', 'senegal', 'dakar'])) bg = 'sen';
-  else if (hasAny(all, ['arabe', 'maghreb', 'mbc', 'rotana'])) bg = 'ara';
-  else if (hasAny(all, ['afrique', 'africa'])) bg = 'afr';
-  else if (hasAny(all, ['belgique', 'suisse', 'canada', 'france'])) bg = 'fra';
+  const pick = PICKS.find((p) => lc(p.name) === n);
+  if (pick) return { bg: `art/${pick.img}.webp`, lg: `art/${pick.lg}.webp`, icon: pick.icon };
 
   let icon = 'i-tv';
-  if (hasAny(all, ['sport', 'foot', 'fifa', 'bein', 'espn'])) icon = 'i-ball';
-  else if (hasAny(all, ['info', 'news', 'actualit', 'bfm', 'cnews', 'cnn'])) icon = 'i-news';
-  else if (hasAny(all, ['film', 'sony', 'ciné', 'cine', 'movie', 'cinema'])) icon = 'i-film';
-  else if (hasAny(all, ['musique', 'music', 'classica', 'jazz', 'opera', 'opéra', 'trace', 'mtv', 'concert', 'stingray'])) icon = 'i-note';
-  else if (hasAny(all, ['jeunesse', 'kids', 'divertissement', 'comédie', 'comedy'])) icon = 'i-smile';
-  else if (hasAny(all, ['arabe', 'monde:', 'afrique'])) icon = 'i-globe';
+  if (hasAny(all, ['sport', 'foot', 'fifa', 'bein', 'espn', 'mma', 'fight', 'tennis', 'motor', 'racing', 'calcio', 'madrid'])) icon = 'i-ball';
+  else if (hasAny(all, ['info', 'news', 'actualit', 'bfm', 'cnews', 'cnn', 'jazeera', 'arabiya', 'hadath', 'figaro', 'euronews'])) icon = 'i-news';
+  else if (hasAny(all, ['film', 'sony', 'ciné', 'cine', 'movie', 'cinema', 'thriller', 'horreur', 'western', 'sci-fi'])) icon = 'i-film';
+  else if (hasAny(all, ['musique', 'music', 'classica', 'jazz', 'opera', 'opéra', 'trace', 'mtv', 'concert', 'stingray', 'karaoke', 'rock'])) icon = 'i-note';
+  else if (hasAny(all, ['jeunesse', 'kids', 'divertissement', 'comédie', 'comedy', 'anime', 'manga', 'toon', 'naruto', 'one piece', 'conan'])) icon = 'i-smile';
+  else if (hasAny(all, ['arabe', 'monde:', 'afrique', 'africa'])) icon = 'i-globe';
+
+  const exact = CHANNEL_ART[n];
+  if (exact) return { bg: `art/${exact}.webp`, lg: '', icon };
+
+  const seed = `${n}|${c.n || 0}`;
+  let bg;
+  if (hasAny(n, ['classica', 'mezzo', 'opera', 'opéra', 'symphon', 'philharm', 'classical', 'mozart', 'beethoven'])) bg = 'th-classique';
+  else if (hasAny(n, ['jazz', 'soul', 'blues', 'lounge', 'chill', 'qwest'])) bg = pickPool(ART_POOLS.jazz, seed);
+  else if (hasAny(n, ['latina', 'salsa', 'reggaeton', 'bachata'])) bg = 'ch-trace-latina';
+  else if (hasAny(n, ['rock', 'metal', 'punk', 'guitar'])) bg = pickPool(ART_POOLS.rock, seed);
+  else if (hasAny(n, ['80s', '90s', '80', '90', 'retro', 'rétro', 'classic', 'oldies', 'nostalg'])) bg = pickPool(ART_POOLS.retro, seed);
+  else if (hasAny(n, ['trace', 'afro', 'hip-hop', 'hiphop', 'rap', 'urban', 'bblack', 'reggae'])) bg = pickPool(ART_POOLS.urban, seed);
+  else if (hasAny(all, ['religion', 'coran', 'quran', 'islam', 'makkah', 'madinah', 'touba', 'mourid', 'al bayane', 'iqraa', 'kto', 'ewtn', 'gospel', 'bible', 'church', 'faith'])) bg = hasAny(n, ['touba', 'mourid']) ? 'ch-touba-tv' : 'th-religion';
+  else if (hasAny(all, ['anime', 'manga', 'otaku', 'shonen', 'naruto', 'one piece', 'dragon ball', 'crunchyroll', 'adn', 'conan', 'inazuma'])) bg = pickPool(ART_POOLS.anime, seed);
+  else if (hasAny(all, ['jeunesse', 'kids', 'enfant', 'cartoon', 'toon', 'disney', 'gulli', 'nick', 'tiji', 'boing', 'boomerang', 'junior', 'piwi', 'baby'])) bg = pickPool(ART_POOLS.kids, seed);
+  else if (hasAny(all, ['mma', 'ufc', 'fight', 'boxe', 'boxing', 'karate', 'wrestling', 'combat'])) bg = pickPool(ART_POOLS.combat, seed);
+  else if (hasAny(all, ['motor', 'moto', 'racing', 'f1', 'formula', 'rally', 'nascar', 'auto'])) bg = pickPool(ART_POOLS.auto, seed);
+  else if (hasAny(all, ['foot', 'soccer', 'calcio', 'fifa', 'madrid', 'barca', 'liga', 'goal'])) bg = pickPool(ART_POOLS.foot, seed);
+  else if (hasAny(all, ['tennis'])) bg = 'ch-tennis-channel';
+  else if (hasAny(all, ['sport', 'bein', 'espn', 'eurosport', 'equipe', 'nba', 'nfl', 'golf', 'rugby', 'basket', 'olympic'])) bg = pickPool(ART_POOLS.sport, seed);
+  else if (hasAny(all, ['cuisine', 'cook', 'food', 'chef', 'kitchen', 'gastro', 'saveur', 'culinar', 'taste'])) bg = pickPool(ART_POOLS.food, seed);
+  else if (hasAny(all, ['fashion', 'mode ', 'déco', 'deco', 'maison', 'lifestyle', 'style', 'beauty'])) bg = hasAny(n, ['fashion', 'mode']) ? 'ch-fashiontv-paris-loriginal' : 'th-lifestyle';
+  else if (hasAny(all, ['horreur', 'horror', 'scary', 'terror', 'frisson'])) bg = 'ch-cine-horreur-by-pluto-tv';
+  else if (hasAny(all, ['sci-fi', 'scifi', 'science-fiction', 'space', 'syfy'])) bg = 'ch-cine-sci-fi-by-pluto-tv';
+  else if (hasAny(all, ['western', 'cowboy'])) bg = 'ch-cine-western-by-pluto-tv';
+  else if (hasAny(all, ['romance', 'romantic', 'amour', 'love story', 'novela'])) bg = 'ch-cine-romance-by-pluto-tv';
+  else if (hasAny(all, ['asie', 'asia', 'korea', 'k-drama', 'bollywood', 'china'])) bg = 'ch-cine-dasie-by-pluto-tv';
+  else if (hasAny(all, ['thriller', 'crime', 'polic', 'polar', 'fbi', 'enquêt', 'enquet', 'mystery', 'detective'])) bg = pickPool(ART_POOLS.thriller, seed);
+  else if (hasAny(all, ['comédie', 'comedie', 'comedy', 'humour', 'rire', 'sitcom'])) bg = 'ch-sony-one-hits-comedie';
+  else if (hasAny(all, ['action', 'sony'])) bg = pickPool(ART_POOLS.action, seed);
+  else if (hasAny(all, ['animal', 'nature', 'wild', 'wildlife', 'safari', 'earth', 'nat geo', 'national geo'])) bg = pickPool(ART_POOLS.nature, seed);
+  else if (hasAny(all, ['voyage', 'travel', 'trek', 'escape', 'touris'])) bg = pickPool(ART_POOLS.travel, seed);
+  else if (n.includes('arte')) bg = 'arte';
+  else if (hasAny(all, ['doc', 'découverte', 'decouverte', 'science', 'histoire', 'history', 'planète', 'planete', 'discovery', 'ushuaia'])) bg = pickPool(ART_POOLS.doc, seed);
+  else if (hasAny(all, ['business', 'finance', 'bourse', 'bloomberg', 'cnbc', 'économ', 'econom'])) bg = pickPool(ART_POOLS.biz, seed);
+  else if (hasAny(all, ['info', 'news', 'actualit', 'journal', 'bfm', 'cnews', 'lci', 'euronews', 'cnn', 'bbc ', 'france 24', 'al jazeera', 'i24', 'africanews'])) {
+    if (hasAny(all, ['afrique', 'africa'])) bg = pickPool(ART_POOLS.infoAfr, seed);
+    else if (hasAny(all, ['arabe', 'jazeera', 'arabiya', 'hadath', 'ghad', 'al24', 'ekhbariya'])) bg = pickPool(ART_POOLS.infoAra, seed);
+    else bg = pickPool(ART_POOLS.info, seed);
+  }
+  else if (hasAny(all, ['musique', 'music', 'mtv', 'nrj', 'vevo', 'hits', 'pop ', 'melody', 'rfm', 'mcm', 'club', 'concert', 'stingray', 'karaoke'])) bg = pickPool(ART_POOLS.music, seed);
+  else if (hasAny(all, ['film', 'ciné', 'cine', 'movie', 'cinema', 'série', 'serie', 'drama', 'hollywood', 'rakuten', 'paramount', 'tcm', 'pluto'])) bg = pickPool(ART_POOLS.cine, seed);
+  else if (hasAny(all, ['sénégal', 'senegal', 'dakar'])) bg = pickPool(ART_POOLS.sen, seed);
+  else if (hasAny(all, ['arabe', 'maghreb', 'mbc', 'rotana', 'dubai', 'qatar', 'egypt', 'maroc', 'alger', 'tunis'])) bg = pickPool(ART_POOLS.ara, seed);
+  else if (hasAny(all, ['afrique', 'africa', 'cameroun', 'ivoire', 'benin', 'mali', 'guinee', 'burkina', 'congo', 'niger', 'togo', 'gabon'])) bg = pickPool(ART_POOLS.afr, seed);
+  else bg = pickPool(ART_POOLS.world, seed);
+
   return { bg: `art/${bg}.webp`, lg: '', icon };
 }
 
@@ -561,6 +707,42 @@ function goDeck(target) {
 }
 
 const HOME_LISTS = {};
+let TV_HERO_STATE = null;
+
+function setTvHero(c, rowTitle, listKey, idx) {
+  if (!c) return;
+  const th = themeArtFor(c);
+  TV_HERO_STATE = { c, listKey, idx };
+  const kicker = $('#tvHeroKicker');
+  const title = $('#tvHeroTitle');
+  const sub = $('#tvHeroSub');
+  const tags = $('#tvHeroTags');
+  const poster = $('#tvHeroPoster');
+  const favBtn = $('#tvHeroFav');
+  if (kicker) kicker.textContent = `EN DIRECT · ${(rowTitle || shortGroup(c) || 'SETANE').toUpperCase()}`;
+  if (title) title.textContent = c.name;
+  if (sub) sub.textContent = `${shortGroup(c) || 'Télévision'} · ${c.cat || 'Chaîne en direct'} · N° ${c.n}`;
+  if (tags) {
+    tags.innerHTML = [
+      `<span class="gold">● ${esc(kind(c))}</span>`,
+      c.cat ? `<span>${esc(c.cat)}</span>` : '',
+      shortGroup(c) ? `<span>${esc(shortGroup(c))}</span>` : '',
+    ].join('');
+  }
+  if (poster && poster.dataset.src !== th.bg) {
+    poster.dataset.src = th.bg;
+    poster.src = th.bg;
+  }
+  if (favBtn) {
+    const on = favs.has(c.n);
+    favBtn.classList.toggle('on', on);
+    const u = favBtn.querySelector('use');
+    if (u) u.setAttribute('href', on ? '#i-heart-f' : '#i-heart');
+    const sp = favBtn.querySelector('span');
+    if (sp) sp.textContent = on ? 'Dans ma liste' : 'Ma liste';
+  }
+  if (tab === 'une' && window.innerWidth >= 900) setBackdrop(th.bg);
+}
 
 function findChannelByName(name) {
   const target = lc(name);
@@ -606,6 +788,11 @@ function renderHome() {
         </div>
       </div>`;
   }).join('');
+
+  if (sections.length && sections[0].items.length) {
+    const firstSec = sections.find((s) => s.id === 'sen') || sections[0];
+    setTvHero(firstSec.items[0], firstSec.title, firstSec.id, 0);
+  }
 }
 
 /* ------------------------------------------------------------------ vue onglet catégorie */
@@ -1664,7 +1851,44 @@ $('#pFav').addEventListener('click', (e) => {
 });
 $('#payClose').addEventListener('click', () => { $('#pay').classList.remove('on'); setDock(tab === 'une' ? 0 : tab === 'fav' ? 2 : -1); });
 $('#btnCode').addEventListener('click', submitCode);
+$('#code').addEventListener('input', () => {
+  if ($('#otpWrap')) $('#otpWrap').classList.remove('err');
+  $('#codeErr').textContent = '';
+  syncOtpSlots();
+  if (($('#code').value || '').replace(/\D/g, '').length === 6) submitCode();
+});
+$('#code').addEventListener('focus', syncOtpSlots);
+$('#code').addEventListener('blur', syncOtpSlots);
 $('#code').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitCode(); });
+if ($('#otpWrap')) $('#otpWrap').addEventListener('click', () => { $('#code').focus(); syncOtpSlots(); });
+
+if ($('#tvHeroPlay')) {
+  $('#tvHeroPlay').addEventListener('click', () => {
+    if (!TV_HERO_STATE) return;
+    const list = HOME_LISTS[TV_HERO_STATE.listKey] || [TV_HERO_STATE.c];
+    openPlayer(list, TV_HERO_STATE.idx || 0);
+  });
+}
+if ($('#tvHeroFav')) {
+  $('#tvHeroFav').addEventListener('click', () => {
+    if (!TV_HERO_STATE || !TV_HERO_STATE.c) return;
+    toggleFav(TV_HERO_STATE.c.n);
+    setTvHero(TV_HERO_STATE.c, $('#tvHeroKicker')?.textContent?.replace(/^EN DIRECT · /, '') || '', TV_HERO_STATE.listKey, TV_HERO_STATE.idx);
+  });
+}
+const previewHomeCard = (target) => {
+  if (window.innerWidth < 900) return;
+  const card = target && target.closest ? target.closest('#homeRows .scard[data-list]') : null;
+  if (!card) return;
+  const listKey = card.dataset.list;
+  const idx = Number(card.dataset.idx);
+  const arr = HOME_LISTS[listKey];
+  if (!arr || !arr[idx]) return;
+  const rowTitle = card.closest('.hrow')?.querySelector('h2')?.textContent || '';
+  setTvHero(arr[idx], rowTitle, listKey, idx);
+};
+$('#homeRows').addEventListener('mouseover', (e) => previewHomeCard(e.target));
+$('#homeRows').addEventListener('focusin', (e) => previewHomeCard(e.target));
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
@@ -1789,7 +2013,7 @@ function openInstallSheet(force) {
         : 'Ajoutez SETANE sur votre écran d’accueil en trois gestes depuis le menu du navigateur.'}</p>
       ${deferredInstallPrompt
         ? `<button type="button" class="inst-cta" id="instNative">${dlSvg}Installer l’application</button><p class="inst-or">ou depuis le menu du navigateur :</p>`
-        : (android ? `<a class="inst-cta" href="https://setane.ot404.com/SETANE-3.8.68.apk">${dlSvg}Télécharger l’app Android (APK)</a><p class="inst-or">ou la version web depuis Chrome :</p>` : '')}
+        : (android ? `<a class="inst-cta" href="https://setane.ot404.com/SETANE-3.8.70.apk">${dlSvg}Télécharger l’app Android (APK)</a><p class="inst-or">ou la version web depuis Chrome :</p>` : '')}
       <ol class="inst-steps">
         <li><span>1</span><div>Ouvrez SETANE dans <b>Chrome</b>.</div></li>
         <li><span>2</span><div>Touchez le menu <b>⋮</b> en haut à droite.</div></li>
