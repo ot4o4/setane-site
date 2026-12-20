@@ -1,0 +1,18 @@
+[
+ {"n": "DAZN PPV", "zone": "Monde", "price": "39,99 € à 89,99 € selon l'événement", "what": "Boxe, MMA (UFC en PPV région par région)", "url": "https://www.dazn.com"},
+ {"n": "TrillerTV (ex-FITE)", "zone": "Monde", "price": "12 $ à 59 $ l'événement", "what": "Boxe, MMA, catch, kickboxing", "url": "https://www.trillertv.com"},
+ {"n": "UFC Fight Pass", "zone": "Monde", "price": "9,99 $/mois · PPV en plus", "what": "UFC, archives, combats préliminaires", "url": "https://ufcfightpass.com"},
+ {"n": "ESPN+ PPV", "zone": "États-Unis", "price": "69,99 $ à 89,99 $ l'événement", "what": "Boxe et MMA américains", "url": "https://plus.espn.com"},
+ {"n": "Sky Sports Box Office", "zone": "Royaume-Uni · Irlande", "price": "16,95 £ à 24,95 £", "what": "Grande boxe anglaise", "url": "https://www.skysports.com/boxoffice"},
+ {"n": "TNT Sports Box Office", "zone": "Royaume-Uni", "price": "19,95 £ à 24,99 £", "what": "Boxe, catch (AEW, WWE)", "url": "https://www.tntsports.co.uk"},
+ {"n": "Canal+ Événements", "zone": "France · Afrique francophone", "price": "inclus abonnement ou événement à l'unité", "what": "Boxe, football, rugby", "url": "https://www.canalplus.com"},
+ {"n": "beIN SPORTS (PPV)", "zone": "Moyen-Orient · Afrique du Nord", "price": "selon l'événement", "what": "Boxe, MMA, football", "url": "https://www.beinsports.com"},
+ {"n": "Showmax Pro", "zone": "Afrique", "price": "environ 5 000 F CFA/mois", "what": "Premier League, boxe, concerts", "url": "https://www.showmax.com"},
+ {"n": "StarTimes ON", "zone": "Afrique", "price": "abonnement par bouquet", "what": "Sport africain, boxe, football", "url": "https://www.startimestv.com"},
+ {"n": "Peacock (WWE · PPV)", "zone": "États-Unis", "price": "7,99 $ à 59,99 $", "what": "WWE, catch, événements exclusifs", "url": "https://www.peacocktv.com"},
+ {"n": "Prime Video Sports", "zone": "Monde (selon pays)", "price": "événement à l'unité", "what": "Boxe, NFL, tennis", "url": "https://www.amazon.com/gp/video/storefront"},
+ {"n": "Main Event", "zone": "Australie", "price": "39,95 $AU à 59,95 $AU", "what": "Boxe et MMA australiens", "url": "https://www.mainevent.com.au"},
+ {"n": "Stan Sport", "zone": "Australie", "price": "15 $AU à 30 $AU/mois", "what": "Rugby, football, boxe", "url": "https://www.stan.com.au"},
+ {"n": "SPOTV NOW", "zone": "Asie du Sud-Est", "price": "pass événement", "what": "Tennis, MMA, football asiatique", "url": "https://www.spotvnow.com"},
+ {"n": "Fubo Sports", "zone": "Canada · États-Unis", "price": "abonnement mensuel", "what": "Football, hockey, sport US", "url": "https://www.fubo.tv"}
+]
