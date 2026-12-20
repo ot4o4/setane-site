@@ -741,3 +741,139 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outl
   #inst{left:auto;right:20px;bottom:20px;max-width:380px}
   #toast{bottom:24px}
 }
+
+/* ----------------------------------------------------- ouverture façon Kya Madd */
+@property --hole{syntax:'<length-percentage>';inherits:false;initial-value:0px}
+.boot{
+  position:fixed;inset:0;z-index:9999;background:#060608;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;touch-action:none;cursor:pointer;
+}
+.boot.done{display:none}
+.bt-x{position:absolute;will-change:transform,opacity}
+.bt-bg{
+  inset:-14%;
+  background:radial-gradient(circle at 50% 47%,rgba(245,200,76,.26) 0%,rgba(233,162,63,.09) 34%,rgba(6,6,8,0) 68%);
+}
+.bt-stage{
+  position:relative;width:0;height:0;
+  transform:translateY(-2.5vh) scale(min(1, calc(100vw / 410px), calc(100vh / 660px)));
+}
+.bt-wave{
+  left:-100px;top:-100px;width:200px;height:200px;border-radius:50%;
+  border:1.5px solid rgba(245,200,76,.62);opacity:0;
+}
+.bt-r1{left:-120px;top:-120px;width:240px;height:240px}
+.bt-r2{left:-144px;top:-144px;width:288px;height:288px}
+.bt-r1 svg,.bt-r2 svg{display:block;width:100%;height:100%;overflow:visible}
+.bt-r1 circle,.bt-r2 circle{fill:none;stroke-linecap:round}
+.bt-r1 circle{stroke:#F5C84C;stroke-width:1.6;stroke-dasharray:1 1;stroke-dashoffset:0;opacity:.88}
+.bt-r2 circle{stroke:#E9A23F;stroke-width:3;stroke-dasharray:0 .025;opacity:.85}
+.bt-r2 svg{animation:btSpin 46s linear infinite}
+.bt-seeds{left:0;top:0;width:0;height:0}
+.bt-seeds b{position:absolute;left:0;top:0;animation:btSpin 34s linear infinite reverse}
+.bt-seeds i{
+  position:absolute;left:calc(var(--z) / -2);top:calc(var(--z) / -2);
+  width:var(--z);height:var(--z);border-radius:50%;
+  transform:rotate(var(--a)) translateX(var(--r));
+}
+.bt-seeds i.sd-g{background:#F5C84C}
+.bt-seeds i.sd-a{background:#E9A23F}
+.bt-seeds i.sd-w{background:#F2EFE9}
+.bt-orbit{left:0;top:0;width:0;height:0;z-index:3}
+.bt-m{
+  position:absolute;left:0;top:0;
+  transform:translate(var(--x),var(--y)) rotate(var(--r));
+}
+.bt-m b{
+  display:flex;align-items:center;justify-content:center;
+  width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;
+  background:rgba(19,17,16,.9);border:1.5px solid rgba(245,200,76,.72);
+  box-shadow:0 12px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
+  color:#F5C84C;
+}
+.bt-m svg{width:22px;height:22px}
+.bt-logo{
+  left:-72px;top:-72px;width:144px;height:144px;border-radius:32px;overflow:hidden;z-index:4;
+  box-shadow:0 22px 54px rgba(245,200,76,.26),0 10px 28px rgba(0,0,0,.6);
+}
+.bt-logo img{display:block;width:100%;height:100%;object-fit:cover}
+.bt-shine{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.68) 50%,transparent 70%);
+  transform:translateX(-120%);
+}
+.bt-tag{
+  left:-195px;width:390px;top:172px;margin:0;text-align:center;
+  font-family:Poppins,system-ui,sans-serif;font-weight:800;font-size:19px;
+  line-height:1.25;letter-spacing:-.01em;color:#F2EFE9;z-index:5;
+}
+.bt-tag .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .12em}
+.bt-tag .w>span{display:inline-block}
+.bt-tag .gold>span{color:#F5C84C}
+.bt-cap{
+  left:-165px;width:330px;top:208px;margin:0;text-align:center;
+  font-size:10px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(245,200,76,.72);z-index:5;
+}
+
+.boot.go .bt-bg{animation:btBg 1.5s .1s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes btBg{from{opacity:0;transform:scale(1.14)}}
+.boot.go .bt-logo{animation:btLogo 1.05s backwards}
+@keyframes btLogo{
+  0%{transform:scale(.8);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  17%{transform:translateY(5px) scale(.78,.72);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
+  50%{transform:translateY(-7px) scale(1.06);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  72%{transform:scale(.985)}
+  88%{transform:scale(1.006)}
+}
+.boot.go .bt-wave{animation:btWave 1.3s cubic-bezier(.16,1,.3,1) backwards}
+.boot.go .bt-wave:nth-child(2){animation-delay:.16s}
+.boot.go .bt-wave:nth-child(3){animation-delay:.3s}
+@keyframes btWave{from{opacity:0;transform:scale(.6)}12%{opacity:.82}to{opacity:0;transform:scale(2.9)}}
+.boot.go .bt-r1{animation:btRing 1s .28s cubic-bezier(.65,0,.35,1) backwards}
+.boot.go .bt-r1 circle{animation:btDraw 1s .28s cubic-bezier(.65,0,.35,1) backwards}
+@keyframes btRing{from{transform:rotate(-150deg) scale(.88)}}
+@keyframes btDraw{from{stroke-dashoffset:1}}
+.boot.go .bt-r2{animation:btPop .9s .5s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes btPop{from{opacity:0;transform:scale(.82)}}
+.boot.go .bt-seeds i{animation:btSeed .9s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(.4s + var(--i) * 24ms)}
+@keyframes btSeed{from{opacity:0;transform:rotate(var(--a)) translateX(10px) scale(.2)}}
+.boot.go .bt-orbit{animation:btSpin 22s linear infinite}
+.boot.go .bt-m{animation:btFly .95s cubic-bezier(.3,0,.25,1) backwards;animation-delay:calc(.36s + var(--k) * 55ms)}
+.boot.go .bt-m b{animation:btFloat 2.6s ease-in-out infinite alternate,btSpin 22s linear infinite reverse;animation-delay:calc(var(--k) * -.45s),0s}
+@keyframes btFly{
+  0%{opacity:0;transform:translate(calc(var(--x) * 2.8 - var(--y) * .85),calc(var(--y) * 2.8 + var(--x) * .85)) rotate(calc(var(--r) * -8)) scale(.45)}
+  14%{opacity:1}
+  62%{transform:translate(calc(var(--x) * 1.15 - var(--y) * .2),calc(var(--y) * 1.15 + var(--x) * .2)) rotate(calc(var(--r) * -.4)) scale(1.07)}
+  82%{transform:translate(calc(var(--x) * .95),calc(var(--y) * .95)) rotate(calc(var(--r) * 1.25)) scale(.98)}
+}
+@keyframes btFloat{from{transform:translateY(-7px) rotate(-4deg)}to{transform:translateY(7px) rotate(4deg)}}
+.boot.go .bt-shine{animation:btShine .88s .86s cubic-bezier(.45,0,.2,1) both}
+@keyframes btShine{0%{opacity:.95;transform:translateX(-125%)}100%{opacity:.95;transform:translateX(125%)}}
+.boot.go .bt-tag .w>span{animation:btWord .55s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(.84s + var(--i) * 65ms)}
+@keyframes btWord{from{opacity:0;transform:translateY(115%)}}
+.boot.go .bt-cap{animation:btCap .65s 1.15s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes btCap{from{opacity:0;letter-spacing:.48em}}
+@keyframes btSpin{to{rotate:360deg}}
+
+/* sortie : aspiration vers le centre puis portail circulaire sur l'appli */
+.boot.out{
+  pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle at 50% 47.5%,transparent var(--hole),#000 calc(var(--hole) + 1px));
+  mask-image:radial-gradient(circle at 50% 47.5%,transparent var(--hole),#000 calc(var(--hole) + 1px));
+  animation:btHole .66s .26s cubic-bezier(.7,0,.25,1) forwards;
+}
+@keyframes btHole{to{--hole:150vmax}}
+.boot.go.out .bt-m{animation:btSuck .48s cubic-bezier(.5,0,.2,1) forwards;animation-delay:calc(var(--k) * 24ms)}
+@keyframes btSuck{to{transform:translate(0,0) rotate(200deg) scale(.2);opacity:0}}
+.boot.go.out .bt-seeds,.boot.go.out .bt-r1,.boot.go.out .bt-r2{animation:btShrink .44s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes btShrink{to{transform:scale(.38);opacity:0}}
+.boot.go.out .bt-logo{animation:btGone .42s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes btGone{to{transform:scale(.22);opacity:0}}
+.boot.go.out .bt-tag,.boot.go.out .bt-cap{animation:btWordsOut .34s ease forwards}
+@keyframes btWordsOut{to{opacity:0;transform:translateY(-14px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .boot{display:none}
+}

@@ -1858,12 +1858,57 @@ function installSheet() {
   if (!isStandaloneApp()) {
     setTimeout(() => {
       if (!$('#player').classList.contains('on')) openInstallSheet(false);
-    }, 2600);
+    }, 4200);
   }
 }
 window.showInstall = () => openInstallSheet(true);
 
+/* ----------------------------------------------------- ouverture façon Kya Madd */
+function runBootAnimation() {
+  const el = $('#boot');
+  if (!el) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.remove();
+    return;
+  }
+  let started = false;
+  let exiting = false;
+  let outTimer = 0;
+  let endTimer = 0;
+
+  const finish = () => {
+    clearTimeout(outTimer);
+    clearTimeout(endTimer);
+    el.classList.add('done');
+    el.remove();
+  };
+  const exitNow = () => {
+    if (exiting) return;
+    exiting = true;
+    clearTimeout(outTimer);
+    el.classList.add('out');
+    endTimer = setTimeout(finish, 960);
+  };
+  const go = () => {
+    if (started) return;
+    started = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.classList.add('go');
+      outTimer = setTimeout(exitNow, 2050);
+    }));
+  };
+
+  el.addEventListener('click', exitNow, { once: true });
+  const img = el.querySelector('.bt-logo img');
+  if (img && typeof img.decode === 'function') {
+    Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 450))]).then(go);
+  } else {
+    go();
+  }
+}
+
 /* ------------------------------------------------------------------ démarrage */
+runBootAnimation();
 const isLocalPreview = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
 if (navigator.webdriver && !isLocalPreview) {
   document.body.innerHTML = '<p style="padding:40px;text-align:center;color:#9A927F">Accès réservé à l’application SETANE.</p>';
