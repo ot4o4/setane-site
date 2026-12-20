@@ -1,9 +1,11 @@
 {
-  "code": 156,
-  "name": "3.8.67",
-  "versionCode": 156,
-  "versionName": "3.8.67",
-  "url": "https://setane.ot404.com/SETANE-3.8.67.apk",
-  "sha256": "ac8b6c1b8cc54f09c01f7470f89bacdbe60b0969c4bde97256fc0d0221ee0a83",
-  "notes": "Mise à jour directe dans l’app avec vérification SHA-256 et suivi de téléchargement, dock TV façon Stremio."
+  "code": 157,
+  "name": "3.8.68",
+  "versionCode": 157,
+  "versionName": "3.8.68",
+  "url": "https://setane.ot404.com/SETANE-3.8.68.apk",
+  "sha256": "5c9eed70a80d7ac21df741c8affe3964ff1827b7eef1db4e3c5f73c49a7ede66",
+  "notes": "Accueil garni (10 catalogues par domaine) et onglets du haut épurés (Musique, Cinéma, Info, Divertissement…)",
+  "note": "Accueil garni (10 catalogues par domaine) et onglets du haut épurés (Musique, Cinéma, Info, Divertissement…)",
+  "publie": "2026-12-20T08:09:00Z"
 }

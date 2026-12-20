@@ -12,13 +12,13 @@
   <link rel="stylesheet" href="style.css?v=3865">
   <link rel="stylesheet" href="phone.css">
   <link rel="stylesheet" href="demo.css?v=3865">
-  <link rel="stylesheet" href="warm.css?v=3867">
+  <link rel="stylesheet" href="warm.css?v=3872">
   <link rel="stylesheet" href="chaines.css">
   <script defer src="chaines.js"></script>
   <script defer src="phone.js"></script>
   <script defer src="app.js"></script>
   <script defer src="demo.js?v=3865"></script>
-  <script defer src="warm.js?v=3866"></script>
+  <script defer src="warm.js?v=3872"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -84,11 +84,11 @@
         <h1 id="intro">Votre écran,<br><em>vos chaînes.</em></h1>
         <p>Retrouvez vos chaînes TV, matchs en direct, films et séries sénégalaises dans une seule application.</p>
         <div class="actions">
-          <a class="btn golden" href="SETANE-3.8.67.apk" download="SETANE-3.8.67.apk" data-apk><svg class="ic"><use href="#download"/></svg>Télécharger l’app</a>
+          <a class="btn golden" href="SETANE-3.8.68.apk" download="SETANE-3.8.68.apk" data-apk><svg class="ic"><use href="#download"/></svg>Télécharger l’app</a>
           <a class="btn glass" href="salam/" target="_blank" rel="noopener"><svg class="ic"><use href="#apple"/></svg>Version iPhone / iOS</a>
           <button class="btn glass" id="playDemo"><svg class="ic"><use href="#play"/></svg>Voir la démo</button>
         </div>
-        <div class="version"><svg class="ic"><use href="#android"/></svg>Android 7.0+ <span>•</span> iOS web <span>•</span> APK 3.8.67 <span>•</span> 11,87 Mo</div>
+        <div class="version"><svg class="ic"><use href="#android"/></svg>Android 7.0+ <span>•</span> iOS web <span>•</span> APK 3.8.68 <span>•</span> 11,88 Mo</div>
       </div>
       <div id="demoHome">
         <div class="promo-wrap is-portrait">
@@ -149,7 +149,7 @@
         <h2 id="app-title">Tout en <em>direct.</em></h2>
         <p>Un match des Lions, une série à Dakar ou un concert à suivre sur le chemin du retour. Emportez vos chaînes sur votre téléphone Android.</p>
         <div class="app-actions">
-          <a class="btn golden" href="SETANE-3.8.67.apk" download="SETANE-3.8.67.apk" data-apk><svg class="ic"><use href="#android"/></svg>Télécharger sur Android</a>
+          <a class="btn golden" href="SETANE-3.8.68.apk" download="SETANE-3.8.68.apk" data-apk><svg class="ic"><use href="#android"/></svg>Télécharger sur Android</a>
           <a class="btn glass" href="salam/" target="_blank" rel="noopener"><svg class="ic"><use href="#apple"/></svg>Ouvrir sur iPhone / iOS</a>
           <button type="button" class="text-btn" data-show="poster"><svg class="ic"><use href="#expand"/></svg>Voir l’affiche</button>
         </div>
@@ -172,15 +172,12 @@
   <section class="wrap bio" id="bio" aria-labelledby="bio-h">
     <div class="bio-grid">
       <figure class="bio-fig">
-        <div class="bio-art">
-          <img src="assets/otlabs-portrait.webp" alt="OTlabs à son établi d’électronique et de microsoudure" width="959" height="1280" loading="lazy" decoding="async">
-          <svg class="sk" viewBox="0 0 959 1280" aria-hidden="true">
-            <defs>
-              <filter id="wcBleed" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="7"/></filter>
-              <mask id="wcM" maskUnits="userSpaceOnUse" x="0" y="0" width="959" height="1280"><g filter="url(#wcBleed)" fill="#fff"><circle cx="315" cy="390" r="0"><animate id="skA1" attributeName="r" from="0" to="720" dur="2.2s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .3 1"/></circle><circle cx="670" cy="510" r="0"><animate attributeName="r" from="0" to="720" dur="2.1s" begin="skA1.begin+0.42s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .3 1"/></circle><circle cx="275" cy="980" r="0"><animate attributeName="r" from="0" to="720" dur="2.0s" begin="skA1.begin+0.78s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .3 1"/></circle><circle cx="745" cy="1080" r="0"><animate attributeName="r" from="0" to="720" dur="1.9s" begin="skA1.begin+1.05s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .3 1"/></circle></g></mask>
-            </defs>
-            <image data-href="assets/otlabs-portrait.webp" width="959" height="1280" mask="url(#wcM)"/>
-          </svg>
+        <div class="bio-art" title="Cliquer pour rejouer l’animation">
+          <img class="bio-final" src="assets/otlabs-portrait.webp?v=3872" alt="OTlabs à son établi d’électronique et de microsoudure" width="959" height="1280" loading="lazy" decoding="async">
+          <video class="bio-anim" muted playsinline preload="auto" poster="assets/otlabs-portrait-base.webp?v=3872" width="720" height="960" aria-hidden="true">
+            <source src="assets/otlabs-portrait.webm?v=3872" type="video/webm">
+            <source src="assets/otlabs-portrait.mp4?v=3872" type="video/mp4">
+          </video>
         </div>
       </figure>
       <div class="bio-copy">
@@ -195,7 +192,7 @@
   <section class="wrap help" id="aide" aria-labelledby="faq-title">
     <h2 id="faq-title">Questions <em>fréquentes</em></h2>
     <div class="questions">
-      <details><summary>Comment installer Setane sur Android ?</summary><p>Sur votre téléphone Android, appuyez sur « Télécharger l’app ». Ouvrez ensuite le fichier SETANE-3.8.67.apk dans vos téléchargements et suivez les étapes d’installation affichées par Android. Les mises à jour suivantes se font directement dans l’application.</p></details>
+      <details><summary>Comment installer Setane sur Android ?</summary><p>Sur votre téléphone Android, appuyez sur « Télécharger l’app ». Ouvrez ensuite le fichier SETANE-3.8.68.apk dans vos téléchargements et suivez les étapes d’installation affichées par Android. Les mises à jour suivantes se font directement dans l’application.</p></details>
       <details><summary>Comment utiliser Setane sur iPhone ou iPad (iOS) ?</summary><p>Ouvrez la <a href="salam/" target="_blank" rel="noopener" style="color:var(--yellow)">version web iOS de Setane</a> dans Safari, ou suivez le <a href="salam/installer.html" target="_blank" rel="noopener" style="color:var(--yellow)">guide d’installation iPhone / iPad</a> pour ajouter l’icône en plein écran sur votre écran d’accueil.</p></details>
       <details><summary>Comment regarder un programme ?</summary><p>Le site présente une sélection inspirée de l’affiche Setane. Pour regarder la télévision ou vérifier les programmes disponibles, ouvrez l’application Android. La sélection peut varier.</p></details>
       <details><summary>Où retrouver ma liste ?</summary><p>Ouvrez une fiche et choisissez « Ajouter à ma liste ». Retrouvez vos favoris avec l’icône de marque-page en haut du site. Cette liste est enregistrée dans votre navigateur, sur cet appareil.</p></details>
@@ -209,10 +206,10 @@
         <a class="proj-card" href="https://control.ot404.com/" target="_blank" rel="noopener">
           <span class="proj-logo"><img src="assets/projets/control.webp" alt="" width="128" height="128" loading="lazy"></span>
           <span class="proj-body">
-            <b>Control</b>
+            <b>Control <span class="proj-beta">Bêta</span></b>
             <small>Pilotez vos agents IA et votre PC depuis le téléphone : pavé, clavier et écran en direct.</small>
           </span>
-          <span class="proj-go" aria-hidden="true">↗</span>
+          <span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
         </a>
       </li>
       <li>
@@ -222,7 +219,7 @@
             <b>Darou Rahmane Chicken</b>
             <small>Poulet frais livré à Dakar : commande, paiement et suivi du livreur.</small>
           </span>
-          <span class="proj-go" aria-hidden="true">↗</span>
+          <span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
         </a>
       </li>
       <li>
@@ -232,7 +229,7 @@
             <b>Kya Madd</b>
             <small>Les douceurs du terroir sénégalais, du madd aux guerté, livrées chez vous.</small>
           </span>
-          <span class="proj-go" aria-hidden="true">↗</span>
+          <span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
         </a>
       </li>
       <li>
@@ -242,7 +239,7 @@
             <b>OT404 COMP.</b>
             <small>Microsoudure et réparation électronique à Dakar, l’atelier derrière Setane.</small>
           </span>
-          <span class="proj-go" aria-hidden="true">↗</span>
+          <span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
         </a>
       </li>
       <li>
@@ -252,7 +249,7 @@
             <b>Facture Zen</b>
             <small>Devis, factures PDF et gestion clients rapide sur Android et sur le web.</small>
           </span>
-          <span class="proj-go" aria-hidden="true">↗</span>
+          <span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
         </a>
       </li>
       <li>
