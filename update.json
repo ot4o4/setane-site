@@ -1,11 +1,11 @@
 {
-  "code": 165,
-  "name": "3.8.76",
-  "versionCode": 165,
-  "versionName": "3.8.76",
-  "url": "https://setane.ot404.com/SETANE-3.8.76.apk",
-  "sha256": "f78acfcb281c47e5685cbc08bc0b4f432c7824f1b7c1db4640cf7db335aa0307",
-  "notes": "Films & Séries façon MonkTV : catalogues Cinemeta (populaires, mieux notés, en cours de diffusion, nouveautés films et séries) avec fiches enrichies (synopsis, note, genres, casting, réalisateur, durée, pays, récompenses) ; sources Stream Fusion Reborn par défaut ; domaine Films remplacé par Films & séries ; plus de chaînes et de domaines à l'accueil.",
-  "note": "Films & Séries façon MonkTV : catalogues Cinemeta (populaires, mieux notés, en cours de diffusion, nouveautés films et séries) avec fiches enrichies (synopsis, note, genres, casting, réalisateur, durée, pays, récompenses) ; sources Stream Fusion Reborn par défaut ; domaine Films remplacé par Films & séries ; plus de chaînes et de domaines à l'accueil.",
-  "publie": "2026-12-20T22:14:00Z"
+  "code": 166,
+  "name": "3.8.77",
+  "versionCode": 166,
+  "versionName": "3.8.77",
+  "url": "https://setane.ot404.com/SETANE-3.8.77.apk",
+  "sha256": "a247e23f8c48d8ae3586ed358e11fc8f2f145d3a7a8305ba2506f4a99a0f5292",
+  "notes": "Captures dans le lecteur : bouton appareil photo (capture d'écran PNG dans Images/SETANE) et bouton caméra (clip vidéo de 15 s dans Vidéos/SETANE) ; catégories du bouton grille complétées (Payants, Séries SN, Sony Ciné, Pluto TV, ARTE, Événements, Monde arabe, Toutes les chaînes, biblio) ; accueil TV plus fluide (moins de logos distants, cartes limitées par rangée).",
+  "note": "Captures dans le lecteur : bouton appareil photo (capture d'écran PNG dans Images/SETANE) et bouton caméra (clip vidéo de 15 s dans Vidéos/SETANE) ; catégories du bouton grille complétées (Payants, Séries SN, Sony Ciné, Pluto TV, ARTE, Événements, Monde arabe, Toutes les chaînes, biblio) ; accueil TV plus fluide (moins de logos distants, cartes limitées par rangée).",
+  "publie": "2026-12-20T22:37:35Z"
 }
