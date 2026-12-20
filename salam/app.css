@@ -514,6 +514,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outl
 .prnd{position:relative;display:grid;place-items:center;border-radius:50%;color:#fff;flex:none;width:40px;height:40px;background:#1e1e23;border:1px solid rgba(255,255,255,.14)}
 .prnd svg{width:19px;height:19px;fill:currentColor}
 .prnd.off{opacity:.45}
+.prnd.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 
 /* ===== Code d'accès, PPV & Payants ===== */
 #blocked,#ppv{
@@ -591,9 +592,10 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outl
   .pnum{display:none}
   .pinfo .plive{order:2}
   .pinfo #pCC{order:3}
-  .pinfo #pFull{order:4}
-  .pinfo .pbar{order:5;flex:1 1 100%;margin:0;height:4px}
-  .pinfo #pTime{order:6;margin-left:auto}
+  .pinfo #pPip{order:4}
+  .pinfo #pFull{order:5}
+  .pinfo .pbar{order:6;flex:1 1 100%;margin:0;height:4px}
+  .pinfo #pTime{order:7;margin-left:auto}
   .pinfo .prnd{width:36px;height:36px}
 }
 
