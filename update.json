@@ -1,11 +1,11 @@
 {
-  "code": 167,
-  "name": "3.8.78",
-  "versionCode": 167,
-  "versionName": "3.8.78",
-  "url": "https://setane.ot404.com/SETANE-3.8.78.apk",
-  "sha256": "fb90c22330d43bfad62f9f1a7d5406c0eb7b7683d2c4e76d20b712d0798163ff",
-  "notes": "Films & Séries : bouton « Tout voir › » sur chaque rangée (grille de 60 titres, pagination Cinemeta) ; recherche de films et de séries (bouton Rechercher, catalogue Cinemeta) ; suggestions du même genre dans la fiche ; onglet Films & séries placé juste après Tendances.",
-  "note": "Films & Séries : bouton « Tout voir › » sur chaque rangée (grille de 60 titres, pagination Cinemeta) ; recherche de films et de séries (bouton Rechercher, catalogue Cinemeta) ; suggestions du même genre dans la fiche ; onglet Films & séries placé juste après Tendances.",
-  "publie": "2026-12-20T23:24:34Z"
+  "code": 169,
+  "name": "3.8.80",
+  "versionCode": 169,
+  "versionName": "3.8.80",
+  "url": "https://setane.ot404.com/SETANE-3.8.80.apk",
+  "sha256": "fe1439a80706c20c57bfe04f017acdeb786497966797298c6dcacef7166ea7d8",
+  "notes": "SETANE beta : la version affichée dans Paramètres porte la mention beta ; recherche Films & Séries refaite (écran intégré noir/or, champ doré au focus, bouton Chercher doré, résultats au fil de la frappe, grille d'affiches avec note) à la place de la boîte de dialogue grise.",
+  "note": "SETANE beta : la version affichée dans Paramètres porte la mention beta ; recherche Films & Séries refaite (écran intégré noir/or, champ doré au focus, bouton Chercher doré, résultats au fil de la frappe, grille d'affiches avec note) à la place de la boîte de dialogue grise.",
+  "publie": "2026-12-20T23:47:24Z"
 }
