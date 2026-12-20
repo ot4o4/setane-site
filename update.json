@@ -1,11 +1,11 @@
 {
-  "code": 166,
-  "name": "3.8.77",
-  "versionCode": 166,
-  "versionName": "3.8.77",
-  "url": "https://setane.ot404.com/SETANE-3.8.77.apk",
-  "sha256": "a247e23f8c48d8ae3586ed358e11fc8f2f145d3a7a8305ba2506f4a99a0f5292",
-  "notes": "Captures dans le lecteur : bouton appareil photo (capture d'écran PNG dans Images/SETANE) et bouton caméra (clip vidéo de 15 s dans Vidéos/SETANE) ; catégories du bouton grille complétées (Payants, Séries SN, Sony Ciné, Pluto TV, ARTE, Événements, Monde arabe, Toutes les chaînes, biblio) ; accueil TV plus fluide (moins de logos distants, cartes limitées par rangée).",
-  "note": "Captures dans le lecteur : bouton appareil photo (capture d'écran PNG dans Images/SETANE) et bouton caméra (clip vidéo de 15 s dans Vidéos/SETANE) ; catégories du bouton grille complétées (Payants, Séries SN, Sony Ciné, Pluto TV, ARTE, Événements, Monde arabe, Toutes les chaînes, biblio) ; accueil TV plus fluide (moins de logos distants, cartes limitées par rangée).",
-  "publie": "2026-12-20T22:37:35Z"
+  "code": 167,
+  "name": "3.8.78",
+  "versionCode": 167,
+  "versionName": "3.8.78",
+  "url": "https://setane.ot404.com/SETANE-3.8.78.apk",
+  "sha256": "fb90c22330d43bfad62f9f1a7d5406c0eb7b7683d2c4e76d20b712d0798163ff",
+  "notes": "Films & Séries : bouton « Tout voir › » sur chaque rangée (grille de 60 titres, pagination Cinemeta) ; recherche de films et de séries (bouton Rechercher, catalogue Cinemeta) ; suggestions du même genre dans la fiche ; onglet Films & séries placé juste après Tendances.",
+  "note": "Films & Séries : bouton « Tout voir › » sur chaque rangée (grille de 60 titres, pagination Cinemeta) ; recherche de films et de séries (bouton Rechercher, catalogue Cinemeta) ; suggestions du même genre dans la fiche ; onglet Films & séries placé juste après Tendances.",
+  "publie": "2026-12-20T23:24:34Z"
 }
