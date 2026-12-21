@@ -1,11 +1,11 @@
 {
-  "code": 170,
-  "name": "3.8.81",
-  "versionCode": 170,
-  "versionName": "3.8.81",
-  "url": "https://setane.ot404.com/SETANE-3.8.81.apk",
-  "sha256": "2375b4915d6469215acbbf845f7704d7527d9fdcc9bf3e1181bc318cd082c31d",
-  "notes": "Films & Séries : rangées à 24 titres et « Tout voir » qui charge tout le catalogue (pagination Cinemeta jusqu'à 500) ; sources filtrées VF seulement (VF, VFF, VFI, TRUEFRENCH, MULTI, 🇫🇷 ; toutes si aucune n'est marquée) ; emplacement pour une 2e source AIOStreams dans Paramètres (Stream Fusion Reborn + AIOStreams).",
-  "note": "Films & Séries : rangées à 24 titres et « Tout voir » qui charge tout le catalogue (pagination Cinemeta jusqu'à 500) ; sources filtrées VF seulement (VF, VFF, VFI, TRUEFRENCH, MULTI, 🇫🇷 ; toutes si aucune n'est marquée) ; emplacement pour une 2e source AIOStreams dans Paramètres (Stream Fusion Reborn + AIOStreams).",
-  "publie": "2026-12-20T23:59:02Z"
+  "code": 171,
+  "name": "3.8.82",
+  "versionCode": 171,
+  "versionName": "3.8.82",
+  "url": "https://setane.ot404.com/SETANE-3.8.82.apk",
+  "sha256": "1488ee9892d2fc18f0e84d1a08e1fe3437788f86b3a53583a3f526ea1ec5386a",
+  "notes": "Films & Séries (TV) : panneau d'infos à droite dans « Tout voir » et les recherches — titre, année, durée, note, genres, synopsis, réalisateur, casting du film sélectionné, mis à jour au fil du focus ; grille passée à 4 colonnes pour lui faire place.",
+  "note": "Films & Séries (TV) : panneau d'infos à droite dans « Tout voir » et les recherches — titre, année, durée, note, genres, synopsis, réalisateur, casting du film sélectionné, mis à jour au fil du focus ; grille passée à 4 colonnes pour lui faire place.",
+  "publie": "2026-12-21T00:22:35Z"
 }
