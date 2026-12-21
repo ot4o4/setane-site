@@ -90,20 +90,20 @@ nav a[aria-current]::after{transform:translateX(-50%) scaleX(1)}
 .rail::-webkit-scrollbar{display:none}
 .p-card{flex:0 0 clamp(185px,16.1vw,283px);aspect-ratio: .73;position:relative;scroll-snap-align:start;isolation:isolate;border-radius:16px;transition:transform .36s cubic-bezier(.16,.75,.18,1),box-shadow .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));background:#181818}
 .art{background-size:cover;background-position:center 22%;background-repeat:no-repeat;background-color:#181512}
-.art-0{background-image:url(assets/categories/senegal.webp)}
-.art-1{background-image:url(assets/categories/sony-cine.webp)}
-.art-2{background-image:url(assets/categories/sport.webp)}
-.art-3{background-image:url(assets/categories/trace.webp)}
-.art-4{background-image:url(assets/categories/pluto-tv.webp)}
-.art-5{background-image:url(assets/categories/divertissement.webp)}
-.art-6{background-image:url(assets/categories/series-sn.webp)}
-.art-7{background-image:url(assets/categories/afrique.webp)}
-.art-8{background-image:url(assets/categories/monde-arabe.webp)}
-.art-9{background-image:url(assets/categories/francophonie.webp)}
-.art-10{background-image:url(assets/categories/cinema-series.webp)}
-.art-11{background-image:url(assets/categories/monde.webp)}
-.art-12{background-image:url(assets/categories/evenements.webp)}
-.art-13{background-image:url(assets/categories/arte.webp)}
+.art-0{background-image:url(assets/categories/senegal.webp?v=3883)}
+.art-1{background-image:url(assets/categories/sony-cine.webp?v=3883)}
+.art-2{background-image:url(assets/categories/sport.webp?v=3883)}
+.art-3{background-image:url(assets/categories/trace.webp?v=3883)}
+.art-4{background-image:url(assets/categories/pluto-tv.webp?v=3883)}
+.art-5{background-image:url(assets/categories/divertissement.webp?v=3883)}
+.art-6{background-image:url(assets/categories/series-sn.webp?v=3883)}
+.art-7{background-image:url(assets/categories/afrique.webp?v=3883)}
+.art-8{background-image:url(assets/categories/monde-arabe.webp?v=3883)}
+.art-9{background-image:url(assets/categories/francophonie.webp?v=3883)}
+.art-10{background-image:url(assets/categories/cinema-series.webp?v=3883)}
+.art-11{background-image:url(assets/categories/monde.webp?v=3883)}
+.art-12{background-image:url(assets/categories/evenements.webp?v=3883)}
+.art-13{background-image:url(assets/categories/arte.webp?v=3883)}
 .p-open,.poster-clip,.p-open:after,.poster-clip .art,.glint{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
 .p-open{text-align:left;overflow:hidden;display:block}
 .poster-clip{overflow:hidden;container-type:size}

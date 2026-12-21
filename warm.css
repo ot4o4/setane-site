@@ -248,3 +248,8 @@ a.proj-card:hover .proj-go svg{transform:translate(1.5px,-1.5px)}
   background:rgba(245,200,76,.14);border:1px solid rgba(245,200,76,.32);
   color:var(--yellow);font-size:.76rem;font-weight:650;white-space:nowrap;
 }
+
+.news{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;max-width:560px}
+.news li{position:relative;padding:10px 14px 10px 34px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,208,68,.16);color:#d8cfc4;font-size:.92rem;line-height:1.45}
+.news li:before{content:"";position:absolute;left:14px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 12px rgba(255,208,68,.7)}
+.news b{color:#fff;font-weight:650}

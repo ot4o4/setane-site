@@ -1,11 +1,11 @@
 {
-  "code": 171,
-  "name": "3.8.82",
-  "versionCode": 171,
-  "versionName": "3.8.82",
-  "url": "https://setane.ot404.com/SETANE-3.8.82.apk",
-  "sha256": "1488ee9892d2fc18f0e84d1a08e1fe3437788f86b3a53583a3f526ea1ec5386a",
-  "notes": "Films & Séries (TV) : panneau d'infos à droite dans « Tout voir » et les recherches — titre, année, durée, note, genres, synopsis, réalisateur, casting du film sélectionné, mis à jour au fil du focus ; grille passée à 4 colonnes pour lui faire place.",
-  "note": "Films & Séries (TV) : panneau d'infos à droite dans « Tout voir » et les recherches — titre, année, durée, note, genres, synopsis, réalisateur, casting du film sélectionné, mis à jour au fil du focus ; grille passée à 4 colonnes pour lui faire place.",
-  "publie": "2026-12-21T00:22:35Z"
+  "code": 172,
+  "name": "3.8.83",
+  "versionCode": 172,
+  "versionName": "3.8.83",
+  "url": "https://setane.ot404.com/SETANE-3.8.83.apk",
+  "sha256": "a7ecefe7a36a3be73094fbdee91c2d7d27fcf44f50aa12c441383523f1393358",
+  "notes": "AIOStreams par défaut : 2e source (ElfHosted) après Stream Fusion Reborn, filtrée VF ; site à jour (version 3.8.83 bêta, nouveautés Films & Séries, nouvelles affiches du carrousel).",
+  "note": "AIOStreams par défaut : 2e source (ElfHosted) après Stream Fusion Reborn, filtrée VF ; site à jour (version 3.8.83 bêta, nouveautés Films & Séries, nouvelles affiches du carrousel).",
+  "publie": "2026-12-21T01:19:47Z"
 }
