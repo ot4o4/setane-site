@@ -65,9 +65,9 @@ nav a[aria-current]::after{transform:translateX(-50%) scaleX(1)}
 .golden:active,.glass:active{transform:scale(.976)}
 .glass{border-color:#ffffff54;background:#ffffff0b;backdrop-filter:blur(14px)}
 .glass .ic{stroke-width:1.75}
-.version{margin-top:17px;gap:10px;color:#b2b1af;font-size:clamp(.83rem,1vw,.94rem);font-weight:440}
-.version .ic{width:21px;height:21px}
-.version span{color:#777674;font-size:.76rem}
+.version{margin-top:15px;gap:8px;color:#b2b1af;font-size:clamp(.68rem,.78vw,.76rem);font-weight:440}
+.version .ic{width:16px;height:16px}
+.version span{color:#777674;font-size:.64rem}
 @keyframes enter{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 @keyframes glow{50%{opacity:.65;transform:translate3d(45px,4px,0) scale(.85)}}
@@ -249,7 +249,8 @@ dialog[data-view="poster"] img{width:100%}
   .actions,.version{justify-content:center}
   .actions{margin-top:21px}
   .actions .btn{padding-inline:21px;font-size:.97rem}
-  .version{margin-top:14px;font-size:.83rem;gap:8px}
+  .version{margin-top:12px;font-size:.7rem;gap:6px}
+  .version .ic{width:14px;height:14px}
   .tools{gap:4px}
   .plain,.saved-link{width:40px;height:40px;padding:0;border:0;background:transparent;backdrop-filter:none}
   .saved-link span{display:none}
@@ -295,7 +296,7 @@ dialog[data-view="poster"] img{width:100%}
   .empty .btn,.detail .btn{margin-top:15px}
 }
 @media(max-width:445px){.actions .btn{font-size:.91rem;padding-inline:16px}.actions{gap:9px}.section-tools .circle{display:none}.app-modes button{padding-inline:12px}}
-@media(max-width:370px){.actions .btn{font-size:.84rem;padding-inline:12px;gap:6px}.btn .ic{width:18px;height:18px}.switcher button,.app-modes button{font-size:.82rem;padding-inline:10px}.hero-copy p{font-size:.82rem}.hero h1{font-size:10.8vw}.hero-inner{margin-top:-48px}.canvas-wrap{height:320px}.version{font-size:.78rem}}
+@media(max-width:370px){.actions .btn{font-size:.84rem;padding-inline:12px;gap:6px}.btn .ic{width:18px;height:18px}.switcher button,.app-modes button{font-size:.82rem;padding-inline:10px}.hero-copy p{font-size:.82rem}.hero h1{font-size:10.8vw}.hero-inner{margin-top:-48px}.canvas-wrap{height:320px}.version{font-size:.66rem}}
 @media(hover:none){.save{opacity:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .hero-copy p{text-wrap:balance}
