@@ -1,11 +1,11 @@
 {
-  "code": 169,
-  "name": "3.8.80",
-  "versionCode": 169,
-  "versionName": "3.8.80",
-  "url": "https://setane.ot404.com/SETANE-3.8.80.apk",
-  "sha256": "fe1439a80706c20c57bfe04f017acdeb786497966797298c6dcacef7166ea7d8",
-  "notes": "SETANE beta : la version affichée dans Paramètres porte la mention beta ; recherche Films & Séries refaite (écran intégré noir/or, champ doré au focus, bouton Chercher doré, résultats au fil de la frappe, grille d'affiches avec note) à la place de la boîte de dialogue grise.",
-  "note": "SETANE beta : la version affichée dans Paramètres porte la mention beta ; recherche Films & Séries refaite (écran intégré noir/or, champ doré au focus, bouton Chercher doré, résultats au fil de la frappe, grille d'affiches avec note) à la place de la boîte de dialogue grise.",
-  "publie": "2026-12-20T23:47:24Z"
+  "code": 170,
+  "name": "3.8.81",
+  "versionCode": 170,
+  "versionName": "3.8.81",
+  "url": "https://setane.ot404.com/SETANE-3.8.81.apk",
+  "sha256": "2375b4915d6469215acbbf845f7704d7527d9fdcc9bf3e1181bc318cd082c31d",
+  "notes": "Films & Séries : rangées à 24 titres et « Tout voir » qui charge tout le catalogue (pagination Cinemeta jusqu'à 500) ; sources filtrées VF seulement (VF, VFF, VFI, TRUEFRENCH, MULTI, 🇫🇷 ; toutes si aucune n'est marquée) ; emplacement pour une 2e source AIOStreams dans Paramètres (Stream Fusion Reborn + AIOStreams).",
+  "note": "Films & Séries : rangées à 24 titres et « Tout voir » qui charge tout le catalogue (pagination Cinemeta jusqu'à 500) ; sources filtrées VF seulement (VF, VFF, VFI, TRUEFRENCH, MULTI, 🇫🇷 ; toutes si aucune n'est marquée) ; emplacement pour une 2e source AIOStreams dans Paramètres (Stream Fusion Reborn + AIOStreams).",
+  "publie": "2026-12-20T23:59:02Z"
 }
