@@ -1,11 +1,11 @@
 {
-  "code": 172,
-  "name": "3.8.83",
-  "versionCode": 172,
-  "versionName": "3.8.83",
-  "url": "https://setane.ot404.com/SETANE-3.8.83.apk",
-  "sha256": "a7ecefe7a36a3be73094fbdee91c2d7d27fcf44f50aa12c441383523f1393358",
-  "notes": "AIOStreams par défaut : 2e source (ElfHosted) après Stream Fusion Reborn, filtrée VF ; site à jour (version 3.8.83 bêta, nouveautés Films & Séries, nouvelles affiches du carrousel).",
-  "note": "AIOStreams par défaut : 2e source (ElfHosted) après Stream Fusion Reborn, filtrée VF ; site à jour (version 3.8.83 bêta, nouveautés Films & Séries, nouvelles affiches du carrousel).",
-  "publie": "2026-12-21T01:19:47Z"
+  "code": 173,
+  "name": "3.8.84",
+  "versionCode": 173,
+  "versionName": "3.8.84",
+  "url": "https://setane.ot404.com/SETANE-3.8.84.apk",
+  "sha256": "c46478f71c4a27153113d58957f5a10098596dc8c22eb9374fbaee46d63816e1",
+  "notes": "Téléchargements hors ligne : bouton ⤓ sur chaque source (film ou épisode), écran Téléchargements (⤓ en haut de Films & Séries) — MP4 en 8 connexions ou HLS assemblé en .ts, lecture locale, suppression ; essai gratuit de 7 jours annoncé sur le site.",
+  "note": "Téléchargements hors ligne : bouton ⤓ sur chaque source (film ou épisode), écran Téléchargements (⤓ en haut de Films & Séries) — MP4 en 8 connexions ou HLS assemblé en .ts, lecture locale, suppression ; essai gratuit de 7 jours annoncé sur le site.",
+  "publie": "2026-12-21T02:18:55Z"
 }
