@@ -1,11 +1,11 @@
 {
-  "code": 173,
-  "name": "3.8.84",
-  "versionCode": 173,
-  "versionName": "3.8.84",
-  "url": "https://setane.ot404.com/SETANE-3.8.84.apk",
-  "sha256": "c46478f71c4a27153113d58957f5a10098596dc8c22eb9374fbaee46d63816e1",
-  "notes": "Téléchargements hors ligne : bouton ⤓ sur chaque source (film ou épisode), écran Téléchargements (⤓ en haut de Films & Séries) — MP4 en 8 connexions ou HLS assemblé en .ts, lecture locale, suppression ; essai gratuit de 7 jours annoncé sur le site.",
-  "note": "Téléchargements hors ligne : bouton ⤓ sur chaque source (film ou épisode), écran Téléchargements (⤓ en haut de Films & Séries) — MP4 en 8 connexions ou HLS assemblé en .ts, lecture locale, suppression ; essai gratuit de 7 jours annoncé sur le site.",
-  "publie": "2026-12-21T02:18:55Z"
+  "code": 174,
+  "name": "3.8.85",
+  "versionCode": 174,
+  "versionName": "3.8.85",
+  "url": "https://setane.ot404.com/SETANE-3.8.85.apk",
+  "sha256": "c95fb9ca768ecd524a8ab0607b3fcfa2b36e2f06a785fd5d898a3cb3e4bec1a9",
+  "notes": "Bascule des services SETANE sur le domaine officiel api.setane.ot404.com et vérifications de mise à jour sur setane.ot404.com.",
+  "note": "Bascule des services SETANE sur le domaine officiel api.setane.ot404.com et vérifications de mise à jour sur setane.ot404.com.",
+  "publie": "2026-12-22T08:18:25Z"
 }
