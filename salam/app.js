@@ -5,7 +5,7 @@
 'use strict';
 
 const API = location.hostname === 'setane.ot404.com'
-  ? 'https://hermes11.vps.webdock.cloud/setane'
+  ? 'https://api.setane.ot404.com/setane'
   : '/setane';
 const $ = (s) => document.querySelector(s);
 const KEY_TOK = 'setane_tok', KEY_DEV = 'setane_dev', KEY_FAV = 'setane_fav', KEY_REC = 'setane_rec', KEY_TAB = 'setane_tab',
