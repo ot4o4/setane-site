@@ -321,3 +321,19 @@
     bioIo.observe(bioArt);
   }
 })();
+
+/* Le film : lecture avec le son au clic, commandes natives ensuite. */
+(()=>{
+  const film=document.getElementById('makingOf'),btn=document.querySelector('.mkof-play');
+  if(!film||!btn)return;
+  btn.onclick=()=>{film.play().catch(()=>{});film.focus({preventScroll:true})};
+  film.addEventListener('play',()=>{
+    btn.hidden=true;film.controls=true;
+    const sound=document.getElementById('sound');
+    if(sound&&sound.getAttribute('aria-pressed')==='true')sound.click();
+  });
+  film.addEventListener('ended',()=>{
+    if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    film.controls=false;film.load();btn.hidden=false;
+  });
+})();
