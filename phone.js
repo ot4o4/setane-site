@@ -3,8 +3,8 @@
   const mounted = new WeakMap();
   const tabs = ['Accueil', 'Catalogue', 'Chaînes'];
   const programmes = ['Sénégal', 'Sony Ciné', 'Sport', 'Trace', 'Pluto TV', 'Divertissement'];
-  const channels = ['RTS 1', 'TFM', '2STV', 'SEN TV', 'CANAL+', 'beIN SPORTS', 'TF1', 'France 24'];
-  const marks = ['RTS 1', 'Tfm', '2S', 'SEN', 'C+', 'beIN', 'TF1', '24'];
+  const channels = ['RTS 1', 'SEN TV', 'Walf TV', '7TV', 'CANAL+', 'beIN SPORTS', 'TF1', 'France 24'];
+  const marks = ['RTS 1', 'SEN', 'Walf', '7TV', 'C+', 'beIN', 'TF1', '24'];
   const icons = {
     home: '<path d="M3 9.5 12 2l9 7.5V21h-6v-7H9v7H3z"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/>',

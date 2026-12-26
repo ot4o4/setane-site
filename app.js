@@ -3,7 +3,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.quer
 const icon=n=>'<svg class="ic" aria-hidden="true"><use href="#'+n+'"/></svg>';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const programs=[
- ['Sénégal','Chaînes nationales','Direct & régions','TFM, RTS 1, SEN TV, 2sTV, Walf TV, 7TV, Leral TV et RTS 2 réunis en direct dans un seul espace.'],
+ ['Sénégal','Chaînes nationales','Direct & régions','RTS 1, SEN TV, Walf TV, 7TV, Leral TV et RTS 2 réunis en direct dans un seul espace.'],
  ['Sony Ciné','Films & blockbusters','Cinéma & séries','Des films d’action, thrillers et grands succès Sony One diffusés en continu sur votre écran.'],
  ['Sport','Matchs & directs','Sport & culture','Matchs des Lions, football international, beIN Sports, FIFA+ et L’Équipe en direct.'],
  ['Trace','Musique & urbain','Divertissement','Trace Urban, clips, afrobeats, concerts et toute l’énergie musicale du continent.'],

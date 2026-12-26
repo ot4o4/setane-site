@@ -12,7 +12,7 @@
   ];
 
   const DECK = [
-    { key: 'sen', img: 'assets/demo-app/sen.webp', art: 'SÉNÉGAL', title: 'Chaînes du Sénégal', sub: 'TFM, RTS, 2STV, Sen TV, Walf… en direct', type: 'Chaînes TV', live: true, count: '28 chaînes', icon: 'ch-tv' },
+    { key: 'sen', img: 'assets/demo-app/sen.webp', art: 'SÉNÉGAL', title: 'Chaînes du Sénégal', sub: 'RTS 1, SEN TV, Walf TV, 7TV… en direct', type: 'Chaînes TV', live: true, count: '28 chaînes', icon: 'ch-tv' },
     { key: 'ser', img: 'assets/demo-app/ser.webp', art: 'SÉRIES SN', title: 'Séries sénégalaises', sub: 'Les feuilletons dont tout Dakar parle', type: 'Séries', live: false, count: '', icon: 'ch-clap' },
     { key: 'cin', img: 'assets/demo-app/cin.webp', art: 'CINÉMA', title: 'Cinéma', sub: 'Films du monde, patrimoine africain, ARTE', type: 'Films', live: false, count: '', icon: 'ch-film' },
     { key: 'sport', img: 'assets/demo-app/sport.webp', art: 'SPORT', title: 'Sport', sub: 'Football et grands matchs en direct', type: 'Sport', live: true, count: '24 chaînes', icon: 'ch-ball' },
@@ -22,11 +22,9 @@
   ];
 
   const CHANNELS = [
-    { key: 'tfm', title: 'TFM', group: 'sn', sub: 'Sénégal', icon: 'ch-tv', sq: true },
     { key: 'rts1', title: 'RTS 1', group: 'sn', sub: 'Sénégal', icon: 'ch-tv', sq: false },
     { key: 'sentv', title: 'SEN TV', group: 'sn', sub: 'Sénégal', icon: 'ch-tv', sq: true },
     { key: 'walf', title: 'Walf TV', group: 'sn', sub: 'Sénégal', icon: 'ch-tv', sq: true },
-    { key: '2stv', title: '2STV', group: 'sn', sub: 'Sénégal', icon: 'ch-tv', sq: true },
     { key: '7tv', title: '7TV', group: 'sn', sub: 'Sénégal', icon: 'ch-tv', sq: true },
     { key: 'leral', title: 'Leral TV', group: 'sn', sub: 'Sénégal', icon: 'ch-tv', sq: true },
     { key: 'rts2', title: 'RTS 2', group: 'sn', sub: 'Sénégal', icon: 'ch-tv', sq: false },
@@ -51,7 +49,7 @@
     {
       name: 'À la une',
       items: [
-        { key: 'sen', img: 'assets/demo-app/sen.webp', art: 'SÉNÉGAL', sub: 'TFM, RTS, 2STV, Sen TV, Walf…', icon: 'ch-tv' },
+        { key: 'sen', img: 'assets/demo-app/sen.webp', art: 'SÉNÉGAL', sub: 'RTS 1, SEN TV, Walf TV, 7TV…', icon: 'ch-tv' },
         { key: 'ser', img: 'assets/demo-app/ser.webp', art: 'SÉRIES SN', sub: 'Les feuilletons de Dakar', icon: 'ch-clap' },
         { key: 'cin', img: 'assets/demo-app/cin.webp', art: 'FILMS', sub: 'Cinéma du monde et d’Afrique', icon: 'ch-film' },
         { key: 'sony', img: 'assets/demo-app/sony.webp', art: 'SONY CINÉ', sub: 'Action et thrillers en continu', icon: 'ch-film' },
@@ -89,7 +87,7 @@
   ];
 
   const ALL_CATS = CATALOG_SECTIONS.flatMap(s => s.items);
-  const favKeys = new Set(['tfm', 'rts1', 'bein', 'france24']);
+  const favKeys = new Set(['rts1', 'sentv', 'bein', 'france24']);
 
   const badgeIcon = id => id === 'heart'
     ? '<svg viewBox="0 0 24 24"><use href="#heart"/></svg>'
@@ -392,7 +390,7 @@
         : '<p class="set-about">Aucune chaîne trouvée pour « ' + term + ' ».</p>';
     };
     openPanel('Rechercher',
-      '<div class="app-search"><input type="search" id="appSearchInput" placeholder="TFM, RTS 1, Sport, Trace…" autocomplete="off"></div>'
+      '<div class="app-search"><input type="search" id="appSearchInput" placeholder="RTS 1, SEN TV, Sport, Trace…" autocomplete="off"></div>'
       + '<div id="appSearchRes">' + renderList('') + '</div>'
     );
     const inp = $('#appSearchInput', panelEl);

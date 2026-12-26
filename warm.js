@@ -107,12 +107,12 @@
 
   // 4 borderless levitating TV channel logos with varied sizes, Control parallax, squash/bounce, drag & 2s morph.
   const ORB_POOLS=[
-    ['fl-2stv','lg-tfm','lg-rts1','fl-sentv'],
+    ['fl-sentv','lg-rts1','lg-walf','lg-7tv'],
     ['lg-bein','lg-lequipe','lg-7tv','lg-rts2'],
     ['lg-aljazeera','lg-france24','lg-africa24','lg-leral'],
     ['lg-fifa','lg-trace','lg-sony','lg-walf']
   ];
-  const SQ_LOGOS=new Set(['lg-tfm','lg-7tv','lg-france24','lg-leral','lg-walf']);
+  const SQ_LOGOS=new Set(['lg-7tv','lg-france24','lg-leral','lg-walf']);
   const RECT_LOGOS=new Set(['lg-trace']);
   const ORB_MOVES=[
     {tap:[{transform:'none'},{transform:'translateY(-28px) rotate(-6deg) scale(.95,1.07)'},{transform:'translateY(0) scale(1.14,.86)'},{transform:'translateY(-7px) scale(.97,1.03)'},{transform:'none'}],

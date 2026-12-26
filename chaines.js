@@ -8,11 +8,9 @@ const stationGroups = [
   ['other', 'Autres chaînes']
 ];
 const stations = [
-  ['s1','tfm','TFM','sn','tv','Télé Futurs Médias, ses émissions de société, ses divertissements et ses journaux télévisés.'],
   ['s0','rts1','RTS 1','sn','tv','La télévision nationale sénégalaise, entre actualité, culture, sport et rendez-vous de société.'],
   ['s3','sentv','SEN TV','sn','tv','Les débats, magazines et émissions d’actualité de la chaîne sénégalaise.'],
   ['s9','walf','Walf TV','sn','tv','Les journaux, débats et magazines de Walf TV au Sénégal.'],
-  ['s2','2stv','2STV','sn','tv','Musique, culture, débats et divertissements sénégalais.'],
   ['s10','7tv','7TV','sn','tv','Des entretiens, des reportages et des débats sur la vie au Sénégal.'],
   ['s11','leral','Leral TV','sn','tv','L’actualité du Sénégal en images, avec des reportages et des interviews.'],
   ['s12','rts2','RTS 2','sn','tv','Les programmes de la deuxième chaîne de la Radiodiffusion Télévision Sénégalaise.'],
@@ -35,7 +33,7 @@ const stations = [
 
 function stationMark(item) {
   if (!item.crop) {
-    const square=['tfm','sentv','walf','2stv','7tv','leral'].includes(item.key);
+    const square=['sentv','walf','7tv','leral'].includes(item.key);
     return '<img class="'+(square?'square-mark':'')+'" src="assets/chaines/lg-'+item.key+'.webp" alt="" draggable="false" loading="lazy">';
   }
   const [left,right,y1,y2,h]=item.crop, w=right-left;
