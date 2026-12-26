@@ -1,11 +1,11 @@
 {
-  "code": 174,
-  "name": "3.8.85",
-  "versionCode": 174,
-  "versionName": "3.8.85",
-  "url": "https://setane.ot404.com/SETANE-3.8.85.apk",
-  "sha256": "c95fb9ca768ecd524a8ab0607b3fcfa2b36e2f06a785fd5d898a3cb3e4bec1a9",
-  "notes": "Bascule des services SETANE sur le domaine officiel api.setane.ot404.com et vérifications de mise à jour sur setane.ot404.com.",
-  "note": "Bascule des services SETANE sur le domaine officiel api.setane.ot404.com et vérifications de mise à jour sur setane.ot404.com.",
-  "publie": "2026-12-22T08:18:25Z"
+  "code": 175,
+  "name": "3.8.86",
+  "versionCode": 175,
+  "versionName": "3.8.86",
+  "url": "https://setane.ot404.com/SETANE-3.8.86.apk",
+  "sha256": "bbeea6c8dadc5bc3541ea9ad9fa5d45d3579777b1f8447faf5520dd7e89932a6",
+  "notes": "Nouvelle interface Films & séries, onglet Séries SN (111 séries sénégalaises et 5 118 épisodes complets, sans bandes-annonces), vrai logo SETANE sur TV et retrait de TFM et 2STV.",
+  "note": "Nouvelle interface Films & séries, onglet Séries SN (111 séries sénégalaises et 5 118 épisodes complets, sans bandes-annonces), vrai logo SETANE sur TV et retrait de TFM et 2STV.",
+  "publie": "2026-12-26T20:27:00Z"
 }
