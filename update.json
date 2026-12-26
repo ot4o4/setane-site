@@ -1,11 +1,11 @@
 {
-  "code": 175,
-  "name": "3.8.86",
-  "versionCode": 175,
-  "versionName": "3.8.86",
-  "url": "https://setane.ot404.com/SETANE-3.8.86.apk",
-  "sha256": "bbeea6c8dadc5bc3541ea9ad9fa5d45d3579777b1f8447faf5520dd7e89932a6",
-  "notes": "Nouvelle interface Films & séries, onglet Séries SN (111 séries sénégalaises et 5 118 épisodes complets, sans bandes-annonces), vrai logo SETANE sur TV et retrait de TFM et 2STV.",
-  "note": "Nouvelle interface Films & séries, onglet Séries SN (111 séries sénégalaises et 5 118 épisodes complets, sans bandes-annonces), vrai logo SETANE sur TV et retrait de TFM et 2STV.",
-  "publie": "2026-12-26T20:27:00Z"
+  "code": 176,
+  "name": "3.8.87",
+  "versionCode": 176,
+  "versionName": "3.8.87",
+  "url": "https://setane.ot404.com/SETANE-3.8.87.apk",
+  "sha256": "1a29f6a6272de435f8b0511defe24d6a576675b79ecdd8e591588b13d5529378",
+  "notes": "Films & séries : Regarder privilégie automatiquement Stream Fusion et choisit la source la plus stable selon le débit et la latence de votre connexion, avec bascule automatique en cas de coupure.",
+  "note": "Films & séries : Regarder privilégie automatiquement Stream Fusion et choisit la source la plus stable selon le débit et la latence de votre connexion, avec bascule automatique en cas de coupure.",
+  "publie": "2026-12-26T21:25:39Z"
 }
