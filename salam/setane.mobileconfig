@@ -738,7 +738,7 @@
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
-			<string>https://setane.ot404.com/salam/</string>
+			<string>https://api.setane.ot404.com/setane/app/</string>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>

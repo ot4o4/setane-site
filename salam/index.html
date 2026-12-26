@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SETANE">
 <meta name="description" content="La TV du monde en direct : Sénégal, Afrique et 143 pays.">
-<link rel="stylesheet" href="app.css?v=3877">
+<link rel="stylesheet" href="app.css?v=3878">
 </head>
 <body>
 
@@ -121,6 +121,23 @@
     <button id="tabMore" class="load-more" hidden>Afficher plus de chaînes</button>
     <div id="emptyTab" class="emptyTab" hidden></div>
   </section>
+
+  <section id="filmsView" hidden>
+    <div id="filmsHero" class="films-hero" hidden></div>
+    <div class="films-toolbar">
+      <div class="films-search-wrap">
+        <svg class="s-ic"><use href="#i-search"/></svg>
+        <input id="filmsQ" type="search" placeholder="Rechercher un film ou une série…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher un film ou une série">
+        <button type="button" id="filmsQClear" class="films-qclear" hidden aria-label="Effacer">×</button>
+      </div>
+      <button type="button" id="filmsAddonsBtn" class="films-tool-btn" aria-label="Configurer les addons">
+        <svg><use href="#i-gear"/></svg><span>Addons</span>
+      </button>
+    </div>
+    <div id="filmsChips" class="films-chips" role="tablist" aria-label="Filtres Films et séries"></div>
+    <div id="filmsMetaBar" class="films-meta-bar"></div>
+    <div id="filmsBody"></div>
+  </section>
 </main>
 
 <nav id="dock" aria-label="Navigation principale">
@@ -164,10 +181,45 @@
 <div id="search" class="sheet">
   <div class="sbar">
     <svg class="s-ic"><use href="#i-search"/></svg>
-    <input id="q" type="search" placeholder="Chaîne, pays, thème, n°…" autocomplete="off" enterkeyhint="search">
+    <input id="q" type="search" placeholder="Chaîne, film, série, pays…" autocomplete="off" enterkeyhint="search">
     <button id="qClose" class="txt">Fermer</button>
   </div>
+  <div class="smode" id="qMode">
+    <button type="button" data-qmode="tv" class="on">Chaînes TV</button>
+    <button type="button" data-qmode="films">Films &amp; séries</button>
+  </div>
   <div id="qList" class="qlist"></div>
+</div>
+
+<div id="filmDetail" class="fdetail" aria-modal="true" role="dialog" aria-label="Fiche film ou série">
+  <div class="fdetail-bg"><img id="fdBgImg" alt=""></div>
+  <div class="fdetail-shade"></div>
+  <div class="fdetail-head">
+    <button type="button" class="fdetail-back" id="fdBack">← Retour</button>
+    <div class="fdetail-hacts">
+      <button type="button" class="fdetail-fav" id="fdFav" aria-label="Ajouter à Ma liste"><svg><use href="#i-heart"/></svg><span>Ma liste</span></button>
+    </div>
+  </div>
+  <div id="fdBody" class="fdetail-body"></div>
+</div>
+
+<div id="addonsModal" class="modal" role="dialog" aria-modal="true" aria-label="Addons Films et séries">
+  <div class="card addons-card">
+    <div class="fhead">
+      <div class="fmeta"><b>Films &amp; séries · Addons</b><span>Laissez vide pour garder les addons SETANE par défaut.</span></div>
+    </div>
+    <label class="ad-lbl" for="adCatalog">Catalogues et fiches (manifest.json)</label>
+    <input id="adCatalog" class="ad-inp" type="url" placeholder="Par défaut : Cinemeta">
+    <label class="ad-lbl" for="adS1">Sources principales (manifest.json)</label>
+    <input id="adS1" class="ad-inp" type="url" placeholder="Par défaut : Stream Fusion Reborn">
+    <label class="ad-lbl" for="adS2">Sources secondaires (facultatif)</label>
+    <input id="adS2" class="ad-inp" type="url" placeholder="Par défaut : AIOStreams">
+    <div class="factions" style="margin-top:16px">
+      <button type="button" class="watch" id="adSave">ENREGISTRER</button>
+      <button type="button" class="pill" id="adReset">DÉFAUT</button>
+      <button type="button" class="pill" id="adClose">FERMER</button>
+    </div>
+  </div>
 </div>
 
 <div id="fiche" class="modal">
@@ -208,6 +260,7 @@
       <button class="round dark" id="pClose" aria-label="Fermer"><i class="ic ic-close"></i></button>
     </div>
     <div class="pactions">
+      <button class="psrc-btn" id="pSrc" type="button" hidden aria-label="Changer de source">Sources</button>
       <button class="round dark pfav" id="pFav" aria-label="Ajouter aux favoris"><svg><use href="#i-heart"/></svg></button>
       <button class="prnd" id="pCC" aria-label="Sous-titres"><i class="ic ic-cc"></i></button>
       <button class="prnd" id="pPip" aria-label="Fenêtre flottante (PiP)">
@@ -271,6 +324,6 @@
 
 <script src="hls.min.js"></script>
 
-<script src="app.js?v=3877"></script>
+<script src="app.js?v=3878"></script>
 </body>
 </html>
