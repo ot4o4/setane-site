@@ -533,7 +533,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outl
 .ag-btn:active{background:#ffd969}
 .ag-btn:disabled{opacity:.7}
 .ag-btn .sp{width:16px;height:16px;border:2px solid;border-right-color:transparent;border-radius:50%;animation:agSpin .7s linear infinite}
-.ag-trial{width:100%;min-height:48px;margin-top:10px;border-radius:12px;background:rgba(245,200,76,.1);border:1px solid rgba(245,200,76,.35);color:var(--gold);font:600 15px system-ui;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.ag-trial{width:100%;min-height:50px;margin-top:12px;border-radius:12px;background:rgba(245,200,76,.12);border:1px solid rgba(245,200,76,.42);color:var(--gold);font:600 16px system-ui;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .ag-trial:hover{background:rgba(245,200,76,.18)}
 .ag-trial:active{background:rgba(245,200,76,.24)}
 .ag-trial:disabled{opacity:.65}
