@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SETANE">
 <meta name="description" content="La TV du monde en direct : Sénégal, Afrique et 143 pays.">
-<link rel="stylesheet" href="app.css?v=3878">
+<link rel="stylesheet" href="app.css?v=3879">
 </head>
 <body>
 
@@ -52,6 +52,8 @@
   <defs>
     <path id="ch-shape" vector-effect="non-scaling-stroke" d="M39.932 0H182A18 18 0 0 1 200 18V273.0345A18 18 0 0 1 182 291.0345H18A18 18 0 0 1 0 273.0345V39.932A6 6 0 0 1 8.88 34.668A19 19 0 0 0 34.668 8.88A6 6 0 0 1 39.932 0Z"/>
     <clipPath id="ch-cut" clipPathUnits="objectBoundingBox"><use href="#ch-shape" transform="scale(.005 .00343602)"/></clipPath>
+    <path id="fc-shape" vector-effect="non-scaling-stroke" d="M56.73 0H182A18 18 0 0 1 200 18V282A18 18 0 0 1 182 300H18A18 18 0 0 1 0 282V56.73A8 8 0 0 1 11.78 49.68A28 28 0 0 0 49.68 11.78A8 8 0 0 1 56.73 0Z"/>
+    <clipPath id="fc-cut" clipPathUnits="objectBoundingBox"><use href="#fc-shape" transform="scale(.005 .00333333)"/></clipPath>
     <linearGradient id="ch-edge" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#f5c84c" stop-opacity=".28"/></linearGradient>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10L12 2.6L21 10L19.6 20.5H4.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-home-f" viewBox="0 0 24 24"><path d="M3 10L12 2.6L21 10L19.6 20.5H4.4Z" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
@@ -69,6 +71,9 @@
     <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 14s1.5 2 4 2 4-2 4-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="9" cy="9.5" r="1.2" fill="currentColor"/><circle cx="15" cy="9.5" r="1.2" fill="currentColor"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.4l6-.9Z" fill="currentColor"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="10.5" x2="12" y2="16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
@@ -123,20 +128,18 @@
   </section>
 
   <section id="filmsView" hidden>
-    <div id="filmsHero" class="films-hero" hidden></div>
-    <div class="films-toolbar">
-      <div class="films-search-wrap">
-        <svg class="s-ic"><use href="#i-search"/></svg>
-        <input id="filmsQ" type="search" placeholder="Rechercher un film ou une série…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher un film ou une série">
-        <button type="button" id="filmsQClear" class="films-qclear" hidden aria-label="Effacer">×</button>
+    <div id="filmsHero" class="fhero" aria-label="À l’affiche" hidden></div>
+    <div id="filmsBar" class="fbar">
+      <div id="filmsChips" class="fswitch" role="group" aria-label="Afficher les films ou les séries"></div>
+      <button type="button" id="filmsQOpen" class="fic-btn" aria-label="Rechercher un film ou une série"><svg><use href="#i-search"/></svg></button>
+      <div class="fsearch">
+        <svg><use href="#i-search"/></svg>
+        <input id="filmsQ" type="search" placeholder="Titre d’un film ou d’une série" autocomplete="off" enterkeyhint="search" aria-label="Rechercher un film ou une série">
+        <button type="button" id="filmsQClear" class="fic-btn" aria-label="Fermer la recherche"><svg><use href="#i-x"/></svg></button>
       </div>
-      <button type="button" id="filmsAddonsBtn" class="films-tool-btn" aria-label="Configurer les addons">
-        <svg><use href="#i-gear"/></svg><span>Addons</span>
-      </button>
     </div>
-    <div id="filmsChips" class="films-chips" role="tablist" aria-label="Filtres Films et séries"></div>
-    <div id="filmsMetaBar" class="films-meta-bar"></div>
     <div id="filmsBody"></div>
+    <div class="ffoot"><span id="filmsMetaBar"></span><button type="button" id="filmsAddonsBtn">Changer d’addon</button></div>
   </section>
 </main>
 
@@ -195,10 +198,8 @@
   <div class="fdetail-bg"><img id="fdBgImg" alt=""></div>
   <div class="fdetail-shade"></div>
   <div class="fdetail-head">
-    <button type="button" class="fdetail-back" id="fdBack">← Retour</button>
-    <div class="fdetail-hacts">
-      <button type="button" class="fdetail-fav" id="fdFav" aria-label="Ajouter à Ma liste"><svg><use href="#i-heart"/></svg><span>Ma liste</span></button>
-    </div>
+    <button type="button" class="fdetail-back" id="fdBack" aria-label="Retour"><svg><use href="#i-back"/></svg></button>
+    <button type="button" class="fdetail-fav" id="fdFav"><svg><use href="#i-heart"/></svg><span class="vh">Ma liste</span></button>
   </div>
   <div id="fdBody" class="fdetail-body"></div>
 </div>
@@ -324,6 +325,6 @@
 
 <script src="hls.min.js"></script>
 
-<script src="app.js?v=3878"></script>
+<script src="app.js?v=3879"></script>
 </body>
 </html>
