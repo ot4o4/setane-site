@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SETANE">
 <meta name="description" content="La TV du monde en direct : Sénégal, Afrique et 143 pays.">
-<link rel="stylesheet" href="app.css?v=3874">
+<link rel="stylesheet" href="app.css?v=3875">
 </head>
 <body>
 
@@ -39,21 +39,12 @@
       <i class="sd-w" style="--a:332deg;--r:166px;--z:7px;--i:11"></i>
     </b></span>
     <div class="bt-orbit bt-x">
-      <span class="bt-m" style="--x:-116px;--y:-110px;--r:-14deg;--k:0"><b><svg><use href="#i-tv"/></svg></b></span>
-      <span class="bt-m" style="--x:120px;--y:-102px;--r:15deg;--k:1"><b><svg><use href="#i-ball"/></svg></b></span>
-      <span class="bt-m" style="--x:116px;--y:106px;--r:12deg;--k:2"><b><svg><use href="#i-film"/></svg></b></span>
-      <span class="bt-m" style="--x:-120px;--y:100px;--r:-11deg;--k:3"><b><svg><use href="#i-note"/></svg></b></span>
+      <span class="bt-m" style="--x:-116px;--y:-110px;--r:-14deg;--k:0"><b><img src="orbit/fl-2stv.webp" alt=""></b></span>
+      <span class="bt-m" style="--x:120px;--y:-102px;--r:15deg;--k:1"><b><img src="orbit/lg-bein.webp" alt=""></b></span>
+      <span class="bt-m" style="--x:116px;--y:106px;--r:12deg;--k:2"><b><img src="orbit/lg-aljazeera.webp" alt=""></b></span>
+      <span class="bt-m" style="--x:-120px;--y:100px;--r:-11deg;--k:3"><b><img src="orbit/lg-fifa.webp" alt=""></b></span>
     </div>
     <span class="bt-logo bt-x"><img src="logo_setane.png" alt="SETANE" decoding="async"><i class="bt-shine"></i></span>
-    <p class="bt-tag bt-x">
-      <span class="w"><span style="--i:0">La</span></span>
-      <span class="w"><span style="--i:1">TV</span></span>
-      <span class="w"><span style="--i:2">du</span></span>
-      <span class="w"><span style="--i:3">monde</span></span>
-      <span class="w gold"><span style="--i:4">en</span></span>
-      <span class="w gold"><span style="--i:5">direct</span></span>
-    </p>
-    <p class="bt-cap bt-x">SÉNÉGAL · AFRIQUE · 143 PAYS</p>
   </div>
 </div>
 
@@ -196,10 +187,6 @@
 
 <div id="player">
   <div class="pstage" id="pStage"></div>
-  <div class="ptop">
-    <button class="round dark" id="pClose" aria-label="Fermer"><i class="ic ic-close"></i></button>
-    <button class="round dark pfav" id="pFav" aria-label="Ajouter aux favoris"><svg><use href="#i-heart"/></svg></button>
-  </div>
   <div class="pmsg" id="pMsg"></div>
   <div class="pctl" id="pCtl">
     <div class="ptrans">
@@ -215,9 +202,13 @@
       <img class="plogo" id="pLogo" alt="">
       <span class="pnum" id="pNum">N° —</span>
       <div class="ptxt"><b id="pName"></b><span id="pSub"></span></div>
-      <div class="pbar" id="pBar"><div class="pfill" id="pFill"></div><div class="pdot" id="pDot"></div></div>
+      <div class="pbar" id="pBar" role="slider" tabindex="0" aria-label="Position de lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pfill" id="pFill"></div><div class="pdot" id="pDot"></div></div>
       <span class="plive" id="pLive">● EN DIRECT</span>
       <span class="ptime" id="pTime">0:00</span>
+      <button class="round dark" id="pClose" aria-label="Fermer"><i class="ic ic-close"></i></button>
+    </div>
+    <div class="pactions">
+      <button class="round dark pfav" id="pFav" aria-label="Ajouter aux favoris"><svg><use href="#i-heart"/></svg></button>
       <button class="prnd" id="pCC" aria-label="Sous-titres"><i class="ic ic-cc"></i></button>
       <button class="prnd" id="pPip" aria-label="Fenêtre flottante (PiP)">
         <svg viewBox="0 0 24 24"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z"/></svg></button>
@@ -230,19 +221,13 @@
 <div id="blocked" role="dialog" aria-modal="true" aria-labelledby="agHi">
   <div class="ag-shell">
     <div class="ag-stage">
-      <span class="ag-medal"><img src="logo_setane.png" alt="SETANE"></span>
-      <h1 class="ag-hi" id="agHi">Bienvenue</h1>
-      <p class="ag-lead">Entrez votre code d’accès à 6 chiffres pour regarder plus de 6 000 chaînes en direct.</p>
-      <svg class="ag-curve" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true">
-        <path class="cf" d="M0 46C70 66 150 64 230 40S350 6 400 2V64H0Z"/>
-        <path class="cl" d="M0 46C70 66 150 64 230 40S350 6 400 2"/>
-      </svg>
+      <div class="ag-brand"><img src="icon-180.png" alt="" width="36" height="36">SETANE</div>
+      <h1 id="agHi">Code d’accès</h1>
+      <p>Entrez les 6 chiffres de votre code.</p>
     </div>
-    <div class="ag-wrap">
-      <div class="ag-card" id="agCard">
-        <span class="ag-label">Code d’accès à 6 chiffres</span>
+    <div id="agCard">
         <div class="otp-wrap" id="otpWrap">
-          <input id="code" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="Code d'accès à 6 chiffres">
+          <input id="code" aria-describedby="codeErr" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="Code d'accès à 6 chiffres">
           <div class="otp-slots" aria-hidden="true">
             <span class="otp-d"></span><span class="otp-d"></span><span class="otp-d"></span>
             <i class="otp-sep"></i>
@@ -250,16 +235,11 @@
           </div>
         </div>
         <div class="err" id="codeErr" role="alert"></div>
-        <button class="ag-btn" id="btnCode" type="button"><span>Ouvrir SETANE</span></button>
-        <p class="ag-sec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1 14-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9l-7 7Z"/></svg>Connexion protégée · Activation instantanée liée à cet appareil.</p>
-      </div>
-      <div class="ag-wa">
-        <div class="ag-wa-head">
-          <div><b>Pas encore de code ?</b><span>Accès illimité · 6 000+ chaînes</span></div>
-          <span class="ag-price">10 000 F CFA</span>
-        </div>
-        <a class="ag-wa-btn" href="https://wa.me/221772947958?text=Bonjour%2C%20je%20souhaite%20un%20code%20d%27acc%C3%A8s%20SETANE" target="_blank" rel="noopener">Demander sur WhatsApp · +221 77 294 79 58</a>
-      </div>
+        <button class="ag-btn" id="btnCode" type="button"><span>Continuer</span></button>
+    </div>
+    <div class="ag-wa">
+      <b>Obtenir un code <span>10 000 F CFA</span></b>
+      <a href="https://wa.me/221772947958?text=Bonjour%2C%20je%20souhaite%20un%20code%20d%27acc%C3%A8s%20SETANE" target="_blank" rel="noopener">WhatsApp &nbsp; +221 77 294 79 58 &nbsp; ↗</a>
     </div>
   </div>
 </div>
@@ -289,7 +269,7 @@
 <div id="toast"></div>
 
 <script src="hls.min.js"></script>
-<script src="texture.js"></script>
-<script src="app.js?v=3874"></script>
+
+<script src="app.js?v=3875"></script>
 </body>
 </html>
