@@ -1293,10 +1293,16 @@ body.films-on #inst{display:none}
 .fsrc-top{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:8px}
 .fsrc-top h3{font-size:19px;font-weight:700;letter-spacing:-.02em;color:#fff}
 .fsrc-top h3 span{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:#a0a2ab;margin-top:2px}
+.fsrc-net{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 10px;border-radius:999px;background:rgba(245,200,76,.12);border:1px solid rgba(245,200,76,.28);color:#f5d57a;font-size:11.5px;font-weight:600;letter-spacing:.01em}
+.fsrc-net::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.fsrc-net.low{background:rgba(255,152,92,.14);border-color:rgba(255,152,92,.32);color:#ffb07c}
+.fsrc-net.high,.fsrc-net.ultra{background:rgba(127,224,165,.12);border-color:rgba(127,224,165,.28);color:#8ce8b0}
 .fsrc-top .fbtn-gold{height:42px;padding:0 18px;font-size:14px}
 .fsrc-msg{font-size:14px;line-height:1.5;color:#b4b6bf}
 .fsrc-list{display:grid;grid-template-columns:minmax(0,1fr)}
 .fsrc-row{display:flex;align-items:center;gap:8px;border-top:1px solid rgba(255,255,255,.1)}
+.fsrc-row.auto{background:linear-gradient(90deg,rgba(245,200,76,.09),rgba(245,200,76,0) 78%);margin:0 -10px;padding:0 10px;border-radius:12px}
+.fsrc-auto{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:var(--gold);color:#111;font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
 .fsrc-main{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 0;text-align:left;cursor:pointer;border-radius:10px}
 .fsrc-main:hover .fsrc-q{color:#FFE08A}
 .fsrc-q{flex:none;width:58px;font-family:Bebas,Poppins,sans-serif;font-size:25px;line-height:1;letter-spacing:.02em;color:var(--gold);padding-top:.1em}
