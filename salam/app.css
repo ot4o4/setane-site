@@ -1034,7 +1034,7 @@ body.films-on #inst{display:none}
   display:flex;flex-direction:column;justify-content:flex-end;
   padding:calc(var(--art-h) - 150px) 16px 0;min-height:calc(var(--art-h) + 74px);
 }
-/* Photo entière : la même image floutée remplit le fond, la nette est contenue dedans. */
+/* Photo entière (Séries SN) : la même image floutée remplit le fond, la nette est contenue dedans. */
 .fslide-art{
   position:absolute;left:0;top:0;width:100%;height:var(--art-h);overflow:hidden;pointer-events:none;z-index:0;
   -webkit-mask-image:linear-gradient(180deg,#000 46%,rgba(0,0,0,.5) 74%,transparent 100%);
@@ -1047,10 +1047,12 @@ body.films-on #inst{display:none}
 .fslide-blur.in{opacity:1}
 .fslide-bg{
   position:absolute;left:0;top:0;width:100%;height:var(--art-h);object-fit:cover;object-position:center 24%;
+  -webkit-mask-image:linear-gradient(180deg,#000 46%,rgba(0,0,0,.5) 74%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 46%,rgba(0,0,0,.5) 74%,transparent 100%);
   opacity:0;transition:opacity .45s ease;
 }
 .fslide-bg.in{opacity:1}
-.fslide-art .fslide-bg{height:100%;object-fit:contain;object-position:center 30%}
+.fslide-art .fslide-bg{height:100%;object-fit:contain;object-position:center 30%;-webkit-mask-image:none;mask-image:none}
 .fslide-copy{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
 
 /* Titre : logo officiel du film, sinon Bebas */
@@ -1098,8 +1100,8 @@ body.films-on #inst{display:none}
 .fdots i{width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.34);transition:width .25s ease,background .25s ease}
 .fdots i.on{width:18px;background:var(--gold)}
 .fhero-arr{display:none}
-.fhero.wait .fslide-art{
-  background:linear-gradient(110deg,#121318 25%,#1d1f27 45%,#121318 65%);background-size:220% 100%;
+.fhero.wait .fslide-art,.fhero.wait .fslide-bg{
+  opacity:1;background:linear-gradient(110deg,#121318 25%,#1d1f27 45%,#121318 65%);background-size:220% 100%;
   animation:fShimmer 1.35s linear infinite;
 }
 
@@ -1154,7 +1156,8 @@ body.films-on #inst{display:none}
 .fcard-art{position:relative;aspect-ratio:2/3;transition:transform .18s ease}
 .fcard:active .fcard-art{transform:scale(.97)}
 .fcard-cut{position:absolute;inset:0;overflow:hidden;background:#17181d;clip-path:url(#fc-cut);-webkit-clip-path:url(#fc-cut)}
-.fcard-cut .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s cubic-bezier(.22,.8,.24,1)}
+.fcard-cut .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s cubic-bezier(.22,.8,.24,1)}
+.fcard-cut.is-sn .art-img{object-fit:contain}
 .fcard-cut .art-blur{position:absolute;left:-8%;top:-8%;width:116%;height:116%;object-fit:cover;filter:blur(14px) brightness(.45) saturate(1.1)}
 .fcard:hover .fcard-cut .art-img{transform:scale(1.035)}
 .fcard-edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -1228,7 +1231,8 @@ body.films-on #inst{display:none}
 }
 .smode button.on{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
 .qrow .ql.poster{position:relative;width:42px;height:60px;padding:0;border-radius:8px;overflow:hidden;background:#17181d}
-.qrow .ql.poster .art-img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain}
+.qrow .ql.poster .art-img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.qrow .ql.poster.is-sn .art-img{object-fit:contain}
 .qrow .ql.poster .art-blur{position:absolute;left:-8%;top:-8%;width:116%;height:116%;max-width:none;max-height:none;object-fit:cover;filter:blur(7px) brightness(.45)}
 
 /* Fiche plein écran */
@@ -1271,11 +1275,8 @@ body.films-on #inst{display:none}
 .fdetail-body{scrollbar-width:none}
 .fdetail-body::-webkit-scrollbar{display:none}
 .fd-top{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--art-h) - 104px) 16px 0}
-.fd-top .fslide-bg{
-  opacity:1;object-fit:contain;object-position:center 32%;
-  -webkit-mask-image:linear-gradient(180deg,#000 46%,rgba(0,0,0,.5) 74%,transparent 100%);
-  mask-image:linear-gradient(180deg,#000 46%,rgba(0,0,0,.5) 74%,transparent 100%);
-}
+.fd-top .fslide-bg{opacity:1}
+.fd-top.is-sn .fslide-bg{object-fit:contain;object-position:center 32%}
 .fd-acts{display:flex;align-items:center;gap:10px;width:100%;max-width:420px;min-height:48px;justify-content:center}
 .fd-acts .fbtn-gold{flex:1}
 .fd-wait{font-size:13.5px;color:#b4b6bf}
