@@ -1,11 +1,11 @@
 {
-  "code": 177,
-  "name": "3.8.88",
-  "versionCode": 177,
-  "versionName": "3.8.88",
-  "url": "https://setane.ot404.com/SETANE-3.8.88.apk",
-  "sha256": "b7bc99e4af0d9cd7e9edb32a7d0ca1b8c93cef829cfe5434819786137d25b41f",
-  "notes": "Photos entières sur fond flou dans Films & séries et Séries SN (sans recadrage) et lecture directe des épisodes Séries SN dans le lecteur SETANE.",
-  "note": "Photos entières sur fond flou dans Films & séries et Séries SN (sans recadrage) et lecture directe des épisodes Séries SN dans le lecteur SETANE.",
-  "publie": "2026-12-27T00:13:56Z"
+  "code": 178,
+  "name": "3.8.89",
+  "versionCode": 178,
+  "versionName": "3.8.89",
+  "url": "https://setane.ot404.com/SETANE-3.8.89.apk",
+  "sha256": "b844c1fa59e97aadc0a0210437c60b03e1f6bcddd8c2f51c5024b946b2d9969b",
+  "notes": "Films & séries remis en plein cadre d'origine ; photos entières sur fond flou et lecteur SETANE conservés pour les Séries SN.",
+  "note": "Films & séries remis en plein cadre d'origine ; photos entières sur fond flou et lecteur SETANE conservés pour les Séries SN.",
+  "publie": "2026-12-27T00:31:27Z"
 }
