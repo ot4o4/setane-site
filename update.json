@@ -1,11 +1,11 @@
 {
-  "code": 176,
-  "name": "3.8.87",
-  "versionCode": 176,
-  "versionName": "3.8.87",
-  "url": "https://setane.ot404.com/SETANE-3.8.87.apk",
-  "sha256": "1a29f6a6272de435f8b0511defe24d6a576675b79ecdd8e591588b13d5529378",
-  "notes": "Films & séries : Regarder privilégie automatiquement Stream Fusion et choisit la source la plus stable selon le débit et la latence de votre connexion, avec bascule automatique en cas de coupure.",
-  "note": "Films & séries : Regarder privilégie automatiquement Stream Fusion et choisit la source la plus stable selon le débit et la latence de votre connexion, avec bascule automatique en cas de coupure.",
-  "publie": "2026-12-26T21:25:39Z"
+  "code": 177,
+  "name": "3.8.88",
+  "versionCode": 177,
+  "versionName": "3.8.88",
+  "url": "https://setane.ot404.com/SETANE-3.8.88.apk",
+  "sha256": "b7bc99e4af0d9cd7e9edb32a7d0ca1b8c93cef829cfe5434819786137d25b41f",
+  "notes": "Photos entières sur fond flou dans Films & séries et Séries SN (sans recadrage) et lecture directe des épisodes Séries SN dans le lecteur SETANE.",
+  "note": "Photos entières sur fond flou dans Films & séries et Séries SN (sans recadrage) et lecture directe des épisodes Séries SN dans le lecteur SETANE.",
+  "publie": "2026-12-27T00:13:56Z"
 }
