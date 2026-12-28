@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.css?v=3886">
   <link rel="stylesheet" href="phone.css">
   <link rel="stylesheet" href="demo.css?v=3865">
-  <link rel="stylesheet" href="warm.css?v=3893">
+  <link rel="stylesheet" href="warm.css?v=3895">
   <link rel="stylesheet" href="chaines.css">
   <script defer src="chaines.js?v=3894"></script>
   <script defer src="phone.js?v=3894"></script>
@@ -54,6 +54,7 @@
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 2.7v12.2m-5.2-5 5.2 5.3 5.2-5.3M3.5 14.5v4.1a2.2 2.2 0 0 0 2.2 2.2h12.6a2.2 2.2 0 0 0 2.2-2.2v-4.1"/></symbol>
   <symbol id="android" viewBox="0 0 24 24"><path d="m5 3.9 2.7 4.25M19 3.9l-2.7 4.25"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M.6 18.7a11.42 11.42 0 0 1 22.8 0ZM7 12.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm10 0a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/></symbol>
   <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.36 12.7c.02 2.24 1.97 2.98 1.99 2.99-.02.05-.31 1.07-1.03 2.12-.62.91-1.27 1.82-2.29 1.84-.99.02-1.32-.59-2.46-.59-1.14 0-1.5.57-2.44.61-.98.04-1.73-.99-2.36-1.9-1.28-1.85-2.26-5.23-.95-7.51.65-1.13 1.82-1.85 3.09-1.87.97-.02 1.88.65 2.47.65.59 0 1.7-.81 2.86-.69.49.02 1.86.2 2.74 1.49-.07.04-1.64.96-1.62 2.86ZM14.5 6.45c.52-.63.87-1.51.78-2.39-.75.03-1.66.5-2.2 1.13-.48.55-.9 1.44-.79 2.3.84.07 1.69-.42 2.21-1.04Z"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
   <symbol id="cube" viewBox="0 0 24 24"><path d="m11 2.3-8 4.5a1.2 1.2 0 0 0-.6 1v8.4a1.2 1.2 0 0 0 .6 1l8 4.5a2 2 0 0 0 2 0l8-4.5a1.2 1.2 0 0 0 .6-1V7.8a1.2 1.2 0 0 0-.6-1l-8-4.5a2 2 0 0 0-2 0ZM3 7.3l9 5 9-5M12 12.3v9.4"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.1c0-1.6 1.7-2.5 3.1-1.7L21 10.3a2 2 0 0 1 0 3.4L8.1 21.6C6.7 22.4 5 21.5 5 20Z"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
@@ -67,6 +68,7 @@
       <a href="#accueil" aria-current="page">Accueil</a><a href="#programmes">Catégories</a><a href="#chaines">Chaînes TV</a><a href="#application">L’application</a>
     </nav>
     <div class="tools">
+      <a class="web-nav-cta" href="salam/" target="_blank" rel="noopener"><span class="web-dot" aria-hidden="true"></span><span>Version web</span></a>
       <button type="button" class="plain" aria-label="Rechercher" data-show="search"><svg class="ic"><use href="#search"/></svg></button>
       <button type="button" class="saved-link" aria-label="Ma liste" data-show="saved"><svg class="ic"><use href="#list"/></svg><span>Ma liste</span><b hidden id="count"></b></button>
       <button type="button" id="menuBtn" class="plain" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation"><svg class="ic"><use href="#menu"/></svg></button>
@@ -84,10 +86,11 @@
         <h1 id="intro">Votre écran,<br><em>vos chaînes.</em></h1>
         <p>Retrouvez vos chaînes TV, matchs en direct, films et séries sénégalaises dans une seule application.</p>
         <div class="actions">
-          <a class="btn golden" href="SETANE-3.8.89.apk" download="SETANE-3.8.89.apk" data-apk><svg class="ic"><use href="#download"/></svg>Télécharger l’app</a>
-          <a class="btn glass" href="salam/" target="_blank" rel="noopener"><svg class="ic"><use href="#apple"/></svg>Version iPhone / iOS</a>
+          <a class="btn golden web-cta" href="salam/" target="_blank" rel="noopener"><svg class="ic"><use href="#globe"/></svg><span>Version web</span><span class="web-pill"><i class="web-dot" aria-hidden="true"></i>Direct</span></a>
+          <a class="btn glass apk-btn" href="SETANE-3.8.89.apk" download="SETANE-3.8.89.apk" data-apk><svg class="ic"><use href="#download"/></svg>Télécharger l’app</a>
           <button class="btn glass" id="playDemo"><svg class="ic"><use href="#play"/></svg>Voir la démo</button>
         </div>
+        <div class="web-note"><svg class="ic"><use href="#apple"/></svg><span><b>Version web</b> : accès direct sur iPhone, iPad, PC &amp; Mac, sans téléchargement</span></div>
         <div class="version"><svg class="ic"><use href="#android"/></svg>Android 7.0+ <span>•</span> <b>7 jours d’essai gratuit</b> <span>•</span> APK 3.8.89 bêta <span>•</span> 14,20 Mo</div>
       </div>
       <div id="demoHome">
@@ -167,7 +170,7 @@
       <div class="app-info">
         <div class="kicker"><svg class="ic"><use href="#live"/></svg>L’application Setane</div>
         <h2 id="app-title">Tout en <em>direct.</em></h2>
-        <p>Un match des Lions, une série à Dakar ou un concert à suivre sur le chemin du retour. Emportez vos chaînes sur votre téléphone Android.</p>
+        <p>Un match des Lions, une série à Dakar ou un concert à suivre sur le chemin du retour. Regardez directement sur le web (iPhone, iPad, PC) ou emportez vos chaînes sur Android.</p>
         <ul class="news" aria-label="Nouveautés de la version 3.8.89">
           <li><b>Séries SN : photos entières &amp; lecteur SETANE</b> : les affiches et visuels des séries sénégalaises s’affichent en entier sur un fond flou sans coupure, et les épisodes se lisent directement dans le lecteur SETANE.</li>
           <li><b>Lecture automatique</b> : Regarder privilégie Stream Fusion et choisit la source la plus stable selon le débit et la latence de votre connexion, avec bascule automatique en cas de coupure.</li>
@@ -177,8 +180,8 @@
           <li><b>Version TV</b> : vrai logo SETANE dans la barre de gauche, navigation à la télécommande plus nette et onglets Films &amp; séries et Séries SN juste après Tendances.</li>
         </ul>
         <div class="app-actions">
-          <a class="btn golden" href="SETANE-3.8.89.apk" download="SETANE-3.8.89.apk" data-apk><svg class="ic"><use href="#android"/></svg>Télécharger sur Android</a>
-          <a class="btn glass" href="salam/" target="_blank" rel="noopener"><svg class="ic"><use href="#apple"/></svg>Ouvrir sur iPhone / iOS</a>
+          <a class="btn golden web-cta" href="salam/" target="_blank" rel="noopener"><svg class="ic"><use href="#globe"/></svg><span>Ouvrir la version web</span><span class="web-pill"><i class="web-dot" aria-hidden="true"></i>Direct</span></a>
+          <a class="btn glass apk-btn" href="SETANE-3.8.89.apk" download="SETANE-3.8.89.apk" data-apk><svg class="ic"><use href="#android"/></svg>Télécharger sur Android</a>
           <button type="button" class="text-btn" data-show="poster"><svg class="ic"><use href="#expand"/></svg>Voir l’affiche</button>
         </div>
       </div>
@@ -221,9 +224,9 @@
     <h2 id="faq-title">Questions <em>fréquentes</em></h2>
     <div class="questions">
       <details><summary>Comment installer Setane sur Android ?</summary><p>Sur votre téléphone Android, appuyez sur « Télécharger l’app ». Ouvrez ensuite le fichier SETANE-3.8.89.apk dans vos téléchargements et suivez les étapes d’installation affichées par Android. Les mises à jour suivantes sont annoncées directement dans l’application.</p></details>
-      <details><summary>Comment utiliser Setane sur iPhone ou iPad (iOS) ?</summary><p>Ouvrez la <a href="salam/" target="_blank" rel="noopener" style="color:var(--yellow)">version web iOS de Setane</a> dans Safari, ou suivez le <a href="salam/installer.html" target="_blank" rel="noopener" style="color:var(--yellow)">guide d’installation iPhone / iPad</a> pour ajouter l’icône en plein écran sur votre écran d’accueil.</p></details>
+      <details><summary>Comment utiliser la version web (iPhone, iPad, PC, Mac) ?</summary><p>Ouvrez directement la <a href="salam/" target="_blank" rel="noopener" style="color:var(--yellow)">version web de Setane</a> dans votre navigateur (Safari, Chrome, Edge…), sans rien installer. Sur iPhone et iPad, vous pouvez aussi suivre le <a href="salam/installer.html" target="_blank" rel="noopener" style="color:var(--yellow)">guide d’installation iPhone / iPad</a> pour ajouter l’icône en plein écran sur votre écran d’accueil.</p></details>
       <details><summary>Y a-t-il un essai gratuit ?</summary><p>Oui : <b>7 jours d’essai gratuit</b> à l’installation, avec toutes les chaînes, les films et les séries. À la fin de l’essai, l’application demande un code d’accès (10 000 F CFA), à obtenir sur WhatsApp au +221 77 294 79 58. L’essai est lié à l’appareil : réinstaller ne le relance pas.</p></details>
-      <details><summary>Comment regarder un programme ?</summary><p>Le site présente une sélection inspirée de l’affiche Setane. Pour regarder la télévision ou vérifier les programmes disponibles, ouvrez l’application Android. La sélection peut varier.</p></details>
+      <details><summary>Comment regarder un programme ?</summary><p>Le site présente une sélection inspirée de l’affiche Setane. Pour regarder la télévision en direct ou vos séries, ouvrez la <a href="salam/" target="_blank" rel="noopener" style="color:var(--yellow)">version web</a> dans votre navigateur ou lancez l’application Android. La sélection peut varier.</p></details>
       <details><summary>Où retrouver ma liste ?</summary><p>Ouvrez une fiche et choisissez « Ajouter à ma liste ». Retrouvez vos favoris avec l’icône de marque-page en haut du site. Cette liste est enregistrée dans votre navigateur, sur cet appareil.</p></details>
     </div>
   </section>
@@ -306,7 +309,7 @@
 </main>
 <footer>
   <div class="wrap footer-inner"><a href="#accueil" aria-label="Setane, retour à l’accueil"><img src="assets/logo.svg" width="140" height="34" alt="Setane"></a>
-    <a href="#programmes">Catégories</a><a href="#chaines">Chaînes TV</a><a href="#bio">OTlabs</a><a href="#projets">Projets</a><a href="#aide">Aide</a><span>© 2026 OTlabs · Setane</span>
+    <a href="salam/" target="_blank" rel="noopener" class="footer-web">Version web</a><a href="#programmes">Catégories</a><a href="#chaines">Chaînes TV</a><a href="#bio">OTlabs</a><a href="#projets">Projets</a><a href="#aide">Aide</a><span>© 2026 OTlabs · Setane</span>
   </div>
 </footer>
 <dialog id="theater" aria-label="Démonstration Setane en plein écran"><div class="haze" aria-hidden="true"></div></dialog>
